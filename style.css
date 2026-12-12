@@ -656,3 +656,8 @@ td.spark svg { display: block; }
   .site-header p.site-tag { font-size: .53rem; letter-spacing: .02em; padding: 2px 9px; }
   .site-header.has-mao p.site-tag { max-width: calc(100% - 168px); }
 }
+
+/* サブページ上部のリンク列 */
+.chipnav { display: flex; flex-wrap: wrap; gap: 6px; max-width: 960px; margin: 0 auto; padding: 10px 12px 0; }
+.chipnav .chip { display: inline-block; padding: 5px 12px; border: 1px solid var(--line); border-radius: 8px; background: #fff; color: var(--accent-deep); font-size: 0.85rem; font-weight: 700; text-decoration: none; }
+.chipnav .chip:hover { background: #fdf2f5; }

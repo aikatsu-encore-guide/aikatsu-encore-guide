@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="canonical" href="https://aikatsu-encore.com/top10-wave2">
+<title>第2弾 相場トップ10｜アイカツ！アンコール 相場・資産チェック</title>
+<meta name="description" content="データカードダス「アイカツ！アンコール」第2弾（2026年12月17日稼働）の相場トップ10。メルカリ・楽天ラクマ・Yahooフリマの売却済み単品の平均価格と価格推移を掲載する個人運営のファンサイトです。公式サイトではありません。">
+<link rel="stylesheet" href="style.css">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#c05a7e">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="アイカツ相場">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="アイカツ！アンコール 相場・資産チェック">
+<meta property="og:title" content="第2弾 相場トップ10｜アイカツ！アンコール 相場・資産チェック">
+<meta property="og:description" content="「アイカツ！アンコール」第2弾の相場トップ10。メルカリ＋楽天ラクマ＋Yahooフリマの売却済み単品を合算した平均価格と価格推移です。">
+<meta property="og:url" content="https://aikatsu-encore.com/top10-wave2">
+<meta property="og:image" content="https://aikatsu-encore.com/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5454950688835908" crossorigin="anonymous"></script>
+</head>
+<body>
+<header class="site-header">
+  <h1><a href="index.html" style="color:inherit;text-decoration:none;">アイカツ！アンコール<br>相場・資産チェック</a></h1>
+  <p>個人が運営するファンサイトです。バンダイ／バンダイナムコグループおよび関係各社の公式サイトではありません。</p>
+</header>
+<nav class="chipnav" aria-label="ページ移動">
+  <a class="chip" href="index.html#prices">相場トップ10</a>
+  <a class="chip" href="allprices.html">全カード相場</a>
+  <a class="chip" href="tier.html">ティア表</a>
+  <a class="chip" href="cards.html">カードリスト</a>
+  <a class="chip" href="stores.html">設置店</a>
+  <a class="chip" href="promo.html">プロモ情報</a>
+</nav>
+<div class="wrap">
+<p class="note"><a href="index.html">← トップページへ戻る</a></p>
+<section id="prices">
+  <h2><svg class="h2-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg>相場トップ10（第2弾）</h2>
+  <p>メルカリと楽天ラクマとYahooフリマで実際に売却された単品出品の価格を、サイトをまたいで合算した、第2弾カードだけの相場ランキングです。全弾を合わせた総合トップ10は、<a href="index.html">トップページ</a>に掲載しています。</p>
+  <p class="note">第2弾は2026年12月17日稼働です。稼働前のため、売却済み単品の実績はまだ確認できていません。実績が確認できたカードから順に、ここへ平均価格を掲載していきます。推測の価格は入れません。</p>
+  <p>最初の売却価格は<a href="wave2.html">第2弾 初動価格速報</a>で記録しています。落ち着いた平均相場は<a href="allprices.html">全カード相場一覧</a>でも確認できます。</p>
+  <p class="note">ほかのトップ10：<a href="index.html#prices">総合トップ10（トップページ）</a> ／ <a href="top10-wave1.html">第1弾トップ10</a> ／ <a href="wave2.html">第2弾 初動価格速報</a></p>
+  <h3>価格推移グラフ</h3>
+  <div id="price-charts">
+    <div class="chart-accumulating">価格推移グラフは、第2弾の集計が始まってから表示します（現在0回分のデータ）。</div>
+    <div class="chart-grid" id="chart-grid"></div>
+  </div>
+
+  <h3>集計方法</h3>
+  <p class="note">要点：メルカリと楽天ラクマとYahooフリマの売却済み単品だけを合算し、各カード直近最大10件の平均を表示します。通常版とパラレル版は分けて集計します。セット・まとめ売りと販売中の出品は除きます。実績が1件でもあれば掲載し、1〜2件のカードは「実績が少ないため参考値」と注記します。価格は目安であり、実際の売買価格を保証するものではありません。</p>
+</section>
+</div>
+<script>
+// 価格推移データ（第2弾トップ10。調査日ごとの平均価格）。
+// 第2弾の集計が始まったら、prices-multi.md の「集計履歴」へ追記すると同時に、ここへも1行追加すること。
+// 総合（index.html）・第1弾（top10-wave1.html）とは PRICE_HISTORY を分けて保持する。
+var PRICE_HISTORY = [
+];
+(function () {
+  if (PRICE_HISTORY.length < 2) return; // 2回分たまるまでは「データ蓄積中」の表示のみ
+  var latest = PRICE_HISTORY[PRICE_HISTORY.length - 1];
+  function seriesOf(name) {
+    var s = [];
+    PRICE_HISTORY.forEach(function (h) {
+      if (typeof h.prices[name] === 'number') s.push({ date: h.date, price: h.prices[name] });
+    });
+    return s;
+  }
+  function scale(series, W, H, PL, PR, PT, PB) {
+    var prices = series.map(function (s) { return s.price; });
+    var min = Math.min.apply(null, prices), max = Math.max.apply(null, prices);
+    if (min === max) { min = min * 0.95; max = max * 1.05; }
+    return series.map(function (s, i) {
+      var x = PL + (W - PL - PR) * (series.length === 1 ? 0.5 : i / (series.length - 1));
+      var y = PT + (H - PT - PB) * (1 - (s.price - min) / (max - min));
+      return { x: x, y: y, date: s.date, price: s.price };
+    });
+  }
+  function areaPath(pts, baseY) {
+    var d = 'M' + pts[0].x.toFixed(1) + ',' + baseY;
+    pts.forEach(function (p) { d += ' L' + p.x.toFixed(1) + ',' + p.y.toFixed(1); });
+    d += ' L' + pts[pts.length - 1].x.toFixed(1) + ',' + baseY + ' Z';
+    return d;
+  }
+  // ---- 1位の大グラフ（フィーチャーカードの直後に挿入） ----
+  var names = Object.keys(latest.prices);
+  var topName = names[0];
+  names.forEach(function (n) { if (latest.prices[n] > latest.prices[topName]) topName = n; });
+  var fc = document.querySelector('.feature-card');
+  if (fc && topName) {
+    var s = seriesOf(topName);
+    if (s.length >= 2) {
+      var W = 720, H = 240, PL = 64, PR = 16, PT = 26, PB = 30;
+      var pts = scale(s, W, H, PL, PR, PT, PB);
+      var prices = s.map(function (v) { return v.price; });
+      var mn = Math.min.apply(null, prices), mx = Math.max.apply(null, prices);
+      var dmin = (mn === mx) ? mn * 0.95 : mn, dmax = (mn === mx) ? mx * 1.05 : mx;
+      var baseY = H - PB;
+      var grid = '';
+      [0, 0.5, 1].forEach(function (t) {
+        var gy = PT + (H - PT - PB) * t;
+        var val = Math.round(dmax - (dmax - dmin) * t);
+        grid += '<line x1="' + PL + '" y1="' + gy + '" x2="' + (W - PR) + '" y2="' + gy + '" stroke="#eeeeee" stroke-width="1"/>'
+          + '<text x="' + (PL - 6) + '" y="' + (gy + 4) + '" font-size="11" fill="#6f6472" text-anchor="end">' + val.toLocaleString() + '</text>';
+      });
+      var line = pts.map(function (p) { return p.x.toFixed(1) + ',' + p.y.toFixed(1); }).join(' ');
+      var svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + topName + 'の価格推移グラフ">'
+        + '<defs><linearGradient id="fcGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#c05a7e" stop-opacity="0.28"/><stop offset="100%" stop-color="#c05a7e" stop-opacity="0.02"/></linearGradient></defs>'
+        + grid
+        + '<path d="' + areaPath(pts, baseY) + '" fill="url(#fcGrad)"/>'
+        + '<polyline fill="none" stroke="#c05a7e" stroke-width="2.5" points="' + line + '"/>'
+        + pts.map(function (p) { return '<circle cx="' + p.x.toFixed(1) + '" cy="' + p.y.toFixed(1) + '" r="4" fill="#ffffff" stroke="#c05a7e" stroke-width="2"><title>' + p.date + '：' + p.price.toLocaleString() + '円</title></circle>'
+          + '<text x="' + p.x.toFixed(1) + '" y="' + (p.y - 10) + '" font-size="12" font-weight="700" fill="#a34a6d" text-anchor="middle">' + p.price.toLocaleString() + '</text>'; }).join('')
+        + '<text x="' + PL + '" y="' + (H - 8) + '" font-size="11" fill="#6f6472">' + pts[0].date + '</text>'
+        + '<text x="' + (W - PR) + '" y="' + (H - 8) + '" font-size="11" fill="#6f6472" text-anchor="end">' + pts[pts.length - 1].date + '</text>'
+        + '</svg>';
+      var diff = prices[prices.length - 1] - prices[0];
+      var diffTxt = (diff > 0 ? '+' : (diff < 0 ? '−' : '±')) + Math.abs(diff).toLocaleString() + '円';
+      var box = document.createElement('div');
+      box.className = 'feature-chart';
+      box.innerHTML = '<h3>' + topName + ' の価格推移</h3><div class="fc-sub">集計開始からの平均価格の推移（' + s.length + '回分）／初回比 ' + diffTxt + '</div>' + svg;
+      fc.parentNode.insertBefore(box, fc.nextSibling);
+    }
+  }
+  // ---- トップ10表のミニグラフ列 ----
+  var table = document.querySelector('#prices .table-scroll table');
+  if (table) {
+    var headRow = table.querySelector('thead tr');
+    if (headRow) {
+      var th = document.createElement('th');
+      th.textContent = '推移';
+      headRow.appendChild(th);
+    }
+    Array.prototype.forEach.call(table.querySelectorAll('tbody tr'), function (row) {
+      var noteCell = row.children[9];
+      if (noteCell && noteCell.textContent.trim() === '―') { noteCell.classList.add('note-none'); }
+      var code = row.children[1] ? row.children[1].textContent.trim() : '';
+      var nm = row.children[2] ? row.children[2].textContent.trim() : '';
+      var key = code + ' ' + nm;
+      var td = document.createElement('td');
+      td.className = 'spark';
+      var s2 = seriesOf(key);
+      if (s2.length >= 2) {
+        var W2 = 96, H2 = 28, pts2 = scale(s2, W2, H2, 2, 2, 4, 4);
+        var line2 = pts2.map(function (p) { return p.x.toFixed(1) + ',' + p.y.toFixed(1); }).join(' ');
+        var lp = pts2[pts2.length - 1];
+        td.innerHTML = '<svg viewBox="0 0 ' + W2 + ' ' + H2 + '" width="96" height="28" role="img" aria-label="' + key + 'の価格推移"><path d="' + areaPath(pts2, H2 - 2) + '" fill="#c05a7e" opacity="0.12"/><polyline fill="none" stroke="#c05a7e" stroke-width="1.6" points="' + line2 + '"/><circle cx="' + lp.x.toFixed(1) + '" cy="' + lp.y.toFixed(1) + '" r="2.4" fill="#c05a7e"/></svg>';
+      } else {
+        td.textContent = '―';
+      }
+      row.appendChild(td);
+    });
+  }
+  // ---- 全カード相場表：注記が「―」のセルに印を付ける（スマホのカード表示で隠す） ----
+  Array.prototype.forEach.call(document.querySelectorAll('.allprice-table tbody tr'), function (row) {
+    var n = row.children[7];
+    if (n && n.textContent.trim() === '―') { n.classList.add('note-none'); }
+  });
+  // ---- カード別グラフ（グリッド、面グラフ化） ----
+  var grid = document.getElementById('chart-grid');
+  if (grid) {
+    Object.keys(latest.prices).forEach(function (name) {
+      var series = seriesOf(name);
+      if (series.length < 2) return;
+      var W = 260, H = 96, PL = 6, PR = 6, PT = 10, PB = 16;
+      var pts = scale(series, W, H, PL, PR, PT, PB);
+      var line = pts.map(function (p) { return p.x.toFixed(1) + ',' + p.y.toFixed(1); }).join(' ');
+      var svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + name + 'の価格推移">'
+        + '<path d="' + areaPath(pts, H - PB) + '" fill="#c05a7e" opacity="0.12"/>'
+        + '<polyline fill="none" stroke="#c05a7e" stroke-width="2" points="' + line + '"/>'
+        + pts.map(function (p) { return '<circle cx="' + p.x.toFixed(1) + '" cy="' + p.y.toFixed(1) + '" r="3" fill="#c05a7e"><title>' + p.date + '：' + p.price.toLocaleString() + '円</title></circle>'; }).join('')
+        + '<text x="' + PL + '" y="' + (H - 3) + '" font-size="9" fill="#6f6472">' + pts[0].date + '</text>'
+        + '<text x="' + (W - PR) + '" y="' + (H - 3) + '" font-size="9" fill="#6f6472" text-anchor="end">' + pts[pts.length - 1].date + '</text>'
+        + '</svg>';
+      var box = document.createElement('div');
+      box.className = 'chart-box';
+      box.innerHTML = '<h4>' + name + '</h4><div class="chart-latest">' + latest.prices[name].toLocaleString() + '円</div>' + svg;
+      grid.appendChild(box);
+    });
+    var acc = document.querySelector('.chart-accumulating');
+    if (acc && grid.children.length) acc.style.display = 'none';
+  }
+})();
+</script>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('sw.js').catch(function () {});
+  });
+}
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "83d44852b7134fafa72f79f48e3f3325"}'></script><!-- End Cloudflare Web Analytics -->
+<script>window.addEventListener("pageshow",function(e){if(e.persisted){location.reload();}});</script>
+</body>
+</html>

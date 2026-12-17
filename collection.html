@@ -50,6 +50,17 @@
 <h1>コレクション資産額チェッカー</h1>
 <p>手持ちカードの相場合計と、売ったときの手取りを計算できます</p>
 </header>
+<nav class="chipnav" aria-label="ページ移動">
+  <a class="chip" href="index.html">トップ</a>
+  <a class="chip" href="index.html#prices">相場トップ10</a>
+  <a class="chip" href="collection.html">資産チェック</a>
+  <a class="chip" href="allprices.html">全カード相場</a>
+  <a class="chip" href="tier.html">ティア表</a>
+  <a class="chip" href="wave2.html">第2弾速報</a>
+  <a class="chip" href="cards.html">カードリスト</a>
+  <a class="chip" href="stores.html">設置店</a>
+  <a class="chip" href="promo.html">プロモ情報</a>
+</nav>
 <div class="wrap">
 
 <p><a href="index.html">トップページへ戻る</a></p>
@@ -60,9 +71,20 @@
 
 <section id="checker">
 <h2>資産額チェッカー</h2>
+<input class="ck-search" id="ckSearch" type="search" placeholder="カード名・番号で探す（例：オデット、E1-30）">
+<div class="ck-filters" id="ckFilters">
+<button class="ck-filter active" type="button" data-filter="all">すべて</button>
+<button class="ck-filter" type="button" data-filter="E1">第1弾</button>
+<button class="ck-filter" type="button" data-filter="E2">第2弾</button>
+<button class="ck-filter" type="button" data-filter="EP">プロモ</button>
+<button class="ck-filter" type="button" data-filter="parallel">パラレル</button>
+<button class="ck-filter" type="button" data-filter="held">入力済み</button>
+</div>
+<div class="ck-held" id="ckHeld"></div>
+<details class="more"><summary>使い方と注意</summary>
 <p>手持ちのカードを選んで枚数を入れると、現在の相場（売却済み単品の平均）での合計額が分かります。<strong>選んだ内容はこの端末の中だけに保存され、外部に送信されることはありません。</strong></p>
 <p class="note">対象は、相場が確認できたカード（現在69種）のみです。対象カードは相場の集計に合わせて順次追加します。価格は平均値で目安であり、実際の売買価格を保証するものではありません。実績が1〜2件のカードは「参考値」と表示しています。相場データ：2026年12月17日14時時点（第2弾は売却実績が確認できた14種のみ掲載）。</p>
-<input class="ck-search" id="ckSearch" type="search" placeholder="カード名・番号で探す（例：オデット、E1-30）">
+</details>
 <div id="ckList"></div>
 <div class="ck-summary">
   <span>合計 <span class="total" id="ckTotal">¥0</span></span>
@@ -254,6 +276,13 @@ function totals() {
   });
   document.getElementById('ckTotal').textContent = yen(sum);
   document.getElementById('ckCount').textContent = kinds + '種・' + sheets + '枚';
+  var heldEl = document.getElementById('ckHeld');
+  if (heldEl) {
+    var parts = [];
+    PRICE_DATA.forEach(function (c) { var q = held[keyOf(c)] || 0; if (q > 0) parts.push(c.name + (c.ver ? '（' + c.ver + '）' : '') + ' ×' + q); });
+    heldEl.textContent = parts.length ? '入力済み：' + parts.join('、') : '';
+  }
+  if (typeof applyFilter === 'function') applyFilter();
   return sum;
 }
 document.getElementById('ckReset').addEventListener('click', function () {
@@ -261,11 +290,27 @@ document.getElementById('ckReset').addEventListener('click', function () {
   rows.forEach(function (r) { r.el.querySelector('.ck-count').textContent = '0'; });
   totals();
 });
-document.getElementById('ckSearch').addEventListener('input', function (e) {
-  var q = e.target.value.trim().toLowerCase();
+var ckFilter = 'all';
+function applyFilter() {
+  var q = document.getElementById('ckSearch').value.trim().toLowerCase();
   rows.forEach(function (r) {
-    var hit = !q || r.card.name.toLowerCase().indexOf(q) !== -1 || r.card.code.toLowerCase().indexOf(q) !== -1;
+    var c = r.card;
+    var hit = !q || c.name.toLowerCase().indexOf(q) !== -1 || c.code.toLowerCase().indexOf(q) !== -1;
+    if (hit && ckFilter !== 'all') {
+      if (ckFilter === 'parallel') hit = c.ver === 'パラレル';
+      else if (ckFilter === 'held') hit = (held[keyOf(c)] || 0) > 0;
+      else hit = c.code.indexOf(ckFilter) === 0;
+    }
     r.el.style.display = hit ? '' : 'none';
+  });
+}
+document.getElementById('ckSearch').addEventListener('input', applyFilter);
+document.querySelectorAll('.ck-filter').forEach(function (btn) {
+  btn.addEventListener('click', function () {
+    document.querySelectorAll('.ck-filter').forEach(function (b) { b.classList.remove('active'); });
+    btn.classList.add('active');
+    ckFilter = btn.getAttribute('data-filter');
+    applyFilter();
   });
 });
 totals();

@@ -661,3 +661,15 @@ td.spark svg { display: block; }
 .chipnav { display: flex; flex-wrap: wrap; gap: 6px; max-width: 960px; margin: 0 auto; padding: 10px 12px 0; }
 .chipnav .chip { display: inline-block; padding: 5px 12px; border: 1px solid var(--line); border-radius: 8px; background: #fff; color: var(--accent-deep); font-size: 0.85rem; font-weight: 700; text-decoration: none; }
 .chipnav .chip:hover { background: #fdf2f5; }
+
+/* 改善2026-12-17: バナー1位表示・クイック導線・資産チェック絞り込み */
+.asset-banner .ab-top1 { display:block; margin-top:8px; font-size:1rem; font-weight:800; color:#ffe9a8; line-height:1.5; }
+.quick-links { display:flex; flex-wrap:wrap; gap:8px; margin:10px 0 4px; }
+.quick-links a { flex:1 1 150px; text-align:center; padding:10px 8px; border:2px solid var(--accent); border-radius:10px; background:#fff; color:var(--accent-deep); font-weight:800; text-decoration:none; }
+.ck-filters { display:flex; flex-wrap:wrap; gap:6px; margin:8px 0; }
+.ck-filter { padding:7px 12px; border:1px solid var(--line); border-radius:8px; background:#fff; color:var(--accent-deep); font-weight:700; cursor:pointer; font-size:.9rem; }
+.ck-filter.active { background:var(--accent); color:#fff; border-color:var(--accent); }
+.ck-held { background:var(--accent-soft); border:1px solid var(--line); border-radius:10px; padding:10px 12px; margin:8px 0; font-size:.92rem; }
+.ck-held:empty { display:none; }
+.calc-result table { min-width:0; width:100%; table-layout:fixed; }
+.calc-result th, .calc-result td { overflow-wrap:anywhere; }

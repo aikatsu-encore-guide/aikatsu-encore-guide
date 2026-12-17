@@ -31,12 +31,12 @@
 .step { background: var(--surface); border: 2px solid var(--line); border-radius: 14px; padding: 16px; }
 .step .no { display: inline-block; background: var(--accent); color: #fff; font-weight: 800; border-radius: 999px; padding: 2px 14px; margin-bottom: 8px; }
 .step h3 { margin: 4px 0 6px; font-size: 1.05em; }
-.rank-row { display: grid; grid-template-columns: 5.5em 1fr 6.5em; align-items: center; gap: 10px; margin: 8px 0; }
+.rank-row { display: grid; grid-template-columns: 5.5em minmax(0,1fr) 6.5em; align-items: center; gap: 10px; margin: 8px 0; }
 .rank-name { font-weight: 800; }
 .rank-bar { background: #f3e2ea; border-radius: 999px; height: 22px; position: relative; overflow: hidden; }
 .rank-fill { position: absolute; top: 0; bottom: 0; left: 0; background: var(--accent); border-radius: 999px; }
 .rank-fill.light { background: rgba(192,90,126,0.35); }
-.rank-val { font-weight: 700; color: var(--accent); white-space: nowrap; }
+.rank-val { font-weight: 700; color: var(--accent); font-size: .88em; line-height: 1.4; }
 .layers { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; justify-content: center; margin: 14px 0; }
 .layer { border: 2px solid var(--accent); border-radius: 12px; padding: 12px 14px; text-align: center; background: #fff; min-width: 130px; }
 .layer b { display: block; }
@@ -66,6 +66,17 @@
 <h1>カードの取り扱い・保管ガイド</h1>
 <p>同じカードでも、状態しだいで買取価格は大きく変わります。傷を防ぐ扱い方をまとめました。</p>
 </header>
+<nav class="chipnav" aria-label="ページ移動">
+  <a class="chip" href="index.html">トップ</a>
+  <a class="chip" href="index.html#prices">相場トップ10</a>
+  <a class="chip" href="collection.html">資産チェック</a>
+  <a class="chip" href="allprices.html">全カード相場</a>
+  <a class="chip" href="tier.html">ティア表</a>
+  <a class="chip" href="wave2.html">第2弾速報</a>
+  <a class="chip" href="cards.html">カードリスト</a>
+  <a class="chip" href="stores.html">設置店</a>
+  <a class="chip" href="promo.html">プロモ情報</a>
+</nav>
 <div class="wrap">
 
 <p><a href="index.html">トップページへ戻る</a></p>

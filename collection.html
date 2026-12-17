@@ -24,9 +24,15 @@
 .ck-btn { width: 38px; height: 38px; border-radius: 50%; border: 2px solid var(--accent); background: #fff; color: var(--accent); font-size: 20px; font-weight: 700; line-height: 1; cursor: pointer; }
 .ck-btn:active { background: var(--accent); color: #fff; }
 .ck-count { min-width: 2em; text-align: center; font-weight: 700; font-size: 1.05em; }
-.ck-summary { position: sticky; bottom: 0; background: var(--accent); color: #fff; border-radius: 14px; padding: 14px 18px; margin: 16px 0; display: flex; flex-wrap: wrap; gap: 6px 20px; align-items: baseline; box-shadow: 0 4px 16px rgba(0,0,0,0.18); }
-.ck-summary .total { font-size: 1.5em; font-weight: 800; }
-.ck-reset { background: #fff; color: var(--accent); border: none; border-radius: 999px; padding: 8px 16px; font-weight: 700; cursor: pointer; }
+.ck-summary { position: sticky; bottom: 0; background: var(--accent); color: #fff; border-radius: 14px; padding: 8px 12px; margin: 16px 0; display: flex; flex-wrap: wrap; gap: 2px 12px; align-items: baseline; box-shadow: 0 4px 16px rgba(0,0,0,0.18); }
+.ck-summary .amt-label { font-size: 0.85em; opacity: 0.92; }
+.ck-summary .total { font-size: 1.05em; font-weight: 800; white-space: nowrap; }
+.ck-summary .net-amt { font-size: 1.05em; font-weight: 800; white-space: nowrap; }
+.ck-summary .ck-count-label { font-size: 0.9em; }
+.calc-cond { margin-top: 12px; }
+.calc-cond summary { font-weight: 700; color: var(--accent); cursor: pointer; padding: 6px 0; }
+.calc-cond .calc-grid { margin-top: 8px; }
+.ck-reset { background: #fff; color: var(--accent); border: none; border-radius: 999px; padding: 5px 12px; font-size: 0.9em; font-weight: 700; cursor: pointer; }
 .ck-search { width: 100%; box-sizing: border-box; padding: 12px 14px; border: 2px solid var(--line); border-radius: 10px; font-size: 1em; margin: 8px 0 4px; }
 .calc-grid { display: grid; gap: 12px; max-width: 520px; }
 .calc-grid label { font-weight: 700; display: block; margin-bottom: 4px; }
@@ -87,56 +93,58 @@
 </details>
 <div id="ckList"></div>
 <div class="ck-summary">
-  <span>合計 <span class="total" id="ckTotal">¥0</span></span>
-  <span id="ckCount">0種・0枚</span>
+  <span><span class="amt-label">資産額</span> <span class="total" id="ckTotal">¥0</span></span>
+  <span><span class="amt-label">手取り</span> <span class="net-amt" id="ckNet">¥0</span></span>
+  <span class="ck-count-label" id="ckCount">0種・0枚</span>
   <button class="ck-reset" id="ckReset" type="button">リセット</button>
 </div>
+<p class="note">手取りは、資産額をまとめて1件で売った場合の目安です（初期条件：メルカリ・手数料10%・送料210円）。販売条件は下の<a href="#netcalc">手取り計算</a>で変更できます。</p>
 </section>
 
 <section id="netcalc">
 <h2>手取り計算（売った場合）</h2>
-<p>メルカリ・楽天ラクマで「送料込み」で売った場合に、手元に残る金額の目安を計算します。手数料は送料を含めた販売価格全体にかかります。</p>
+<p>資産額と手取りは上のバーに同時に出ます。ここでは内訳の確認と、販売価格・販売条件の変更ができます。手数料は送料を含めた販売価格全体にかかります。</p>
 <div class="calc-grid">
   <div>
     <label for="ncPrice">販売価格（円）</label>
     <input id="ncPrice" type="number" inputmode="numeric" min="0" placeholder="例：38472">
     <button class="calc-apply" id="ncApply" type="button">チェッカーの合計額を入れる（まとめて1件で売る場合）</button>
   </div>
-  <div>
-    <label for="ncSite">販売サイト</label>
-    <select id="ncSite">
-      <option value="mercari">メルカリ（手数料10%）</option>
-      <option value="rakuma">楽天ラクマ（手数料は料率による）</option>
-    </select>
-  </div>
-  <div id="ncRateWrap" hidden>
-    <label for="ncRate">ラクマの販売手数料率</label>
-    <select id="ncRate">
-      <option value="10" selected>10%（初めての方・実績なし）</option>
-      <option value="9">9%</option>
-      <option value="8">8%</option>
-      <option value="7">7%</option>
-      <option value="6">6%</option>
-      <option value="4.5">4.5%（前月の実績が大きい方）</option>
-    </select>
-  </div>
-  <div>
-    <label for="ncShip">配送方法</label>
-    <select id="ncShip"></select>
-  </div>
-  <div id="ncShipCustomWrap" hidden>
-    <label for="ncShipCustom">送料（円・手入力）</label>
-    <input id="ncShipCustom" type="number" inputmode="numeric" min="0" placeholder="送料を入力">
-  </div>
 </div>
 <div class="calc-result">
   <div>手取りの目安 <span class="net" id="ncNet">―</span></div>
   <table>
     <tbody>
+    <tr><th>販売価格</th><td id="ncPriceOut">―</td></tr>
     <tr><th>販売手数料</th><td id="ncFee">―</td></tr>
     <tr><th>送料</th><td id="ncShipOut">―</td></tr>
     </tbody>
   </table>
+  <details class="calc-cond" id="ncCond">
+    <summary>販売条件を変更する</summary>
+    <div class="calc-grid">
+      <div>
+        <label for="ncSite">販売サイト</label>
+        <select id="ncSite">
+          <option value="mercari">メルカリ（手数料10%）</option>
+          <option value="rakuma">楽天ラクマ（手数料は料率による）</option>
+        </select>
+      </div>
+      <div>
+        <label for="ncRate">販売手数料率（%）</label>
+        <input id="ncRate" type="number" inputmode="decimal" min="0" max="100" step="0.5" value="10">
+        <p class="note" id="ncRateNote">メルカリは10%です。ラクマは前月の実績で10%〜4.5%です。</p>
+      </div>
+      <div>
+        <label for="ncShip">配送方法</label>
+        <select id="ncShip"></select>
+      </div>
+      <div>
+        <label for="ncShipCustom">送料（円）</label>
+        <input id="ncShipCustom" type="number" inputmode="numeric" min="0" value="210">
+      </div>
+    </div>
+  </details>
 </div>
 <p class="note">手数料・送料は2026年11月に各公式ガイドで確認した内容です（メルカリ：販売手数料10%、らくらくメルカリ便ネコポス210円など／ラクマ：販売手数料は前月の実績で10%〜4.5%、かんたんラクマパックの料金）。売上金を銀行口座へ振り込む際は、別途振込手数料がかかります（メルカリ200円/回、ラクマ210円/回・楽天銀行で1万円以上の申請時は無料）。料金は変更されることがあるため、出品前に各アプリでご確認ください。</p>
 </section>
@@ -283,6 +291,7 @@ function totals() {
     heldEl.textContent = parts.length ? '入力済み：' + parts.join('、') : '';
   }
   if (typeof applyFilter === 'function') applyFilter();
+  if (typeof syncNet === 'function' && typeof ncPrice !== 'undefined' && ncPrice) syncNet(sum);
   return sum;
 }
 document.getElementById('ckReset').addEventListener('click', function () {
@@ -320,7 +329,7 @@ var SHIP = {
     { label: 'らくらくメルカリ便 ネコポス（¥210）', fee: 210 },
     { label: 'ゆうパケットポストmini（¥160）', fee: 160 },
     { label: '送料別・購入者負担（¥0）', fee: 0 },
-    { label: 'その他（手入力）', fee: -1 }
+    { label: 'その他（送料を手入力）', fee: -1 }
   ],
   rakuma: [
     { label: 'かんたんラクマパック ゆうパケットポストmini（¥150）', fee: 150 },
@@ -328,16 +337,28 @@ var SHIP = {
     { label: 'かんたんラクマパック ゆうパケット（¥200）', fee: 200 },
     { label: 'かんたんラクマパック ネコポス（¥200）', fee: 200 },
     { label: '送料別・購入者負担（¥0）', fee: 0 },
-    { label: 'その他（手入力）', fee: -1 }
+    { label: 'その他（送料を手入力）', fee: -1 }
   ]
 };
 var ncPrice = document.getElementById('ncPrice');
 var ncSite = document.getElementById('ncSite');
 var ncRate = document.getElementById('ncRate');
-var ncRateWrap = document.getElementById('ncRateWrap');
 var ncShip = document.getElementById('ncShip');
 var ncShipCustom = document.getElementById('ncShipCustom');
-var ncShipCustomWrap = document.getElementById('ncShipCustomWrap');
+var ncManual = false;
+function feeRate() {
+  var r = Number(ncRate.value);
+  if (isNaN(r)) r = 10;
+  return Math.min(100, Math.max(0, r));
+}
+function shipFee() {
+  return Math.max(0, Number(ncShipCustom.value) || 0);
+}
+function netOf(price) {
+  var fee = Math.floor(price * feeRate() / 100);
+  var ship = shipFee();
+  return { fee: fee, ship: ship, net: price - fee - ship };
+}
 function fillShip() {
   ncShip.innerHTML = '';
   SHIP[ncSite.value].forEach(function (s, i) {
@@ -345,42 +366,66 @@ function fillShip() {
     o.value = i; o.textContent = s.label;
     ncShip.appendChild(o);
   });
-  shipCustomToggle(); calc();
-}
-function shipFee() {
-  var s = SHIP[ncSite.value][Number(ncShip.value)];
-  if (!s) return 0;
-  if (s.fee === -1) return Math.max(0, Number(ncShipCustom.value) || 0);
-  return s.fee;
-}
-function shipCustomToggle() {
-  var s = SHIP[ncSite.value][Number(ncShip.value)];
-  ncShipCustomWrap.hidden = !(s && s.fee === -1);
+  var first = SHIP[ncSite.value][0];
+  if (first && first.fee >= 0) ncShipCustom.value = first.fee;
+  calc();
 }
 function calc() {
   var price = Number(ncPrice.value) || 0;
-  var rate = ncSite.value === 'mercari' ? 10 : Number(ncRate.value);
-  var fee = Math.floor(price * rate / 100);
-  var ship = shipFee();
-  ncRateWrap.hidden = ncSite.value !== 'rakuma';
+  var r = netOf(price);
   if (price <= 0) {
     document.getElementById('ncNet').textContent = '―';
+    document.getElementById('ncPriceOut').textContent = '―';
     document.getElementById('ncFee').textContent = '―';
     document.getElementById('ncShipOut').textContent = '―';
-    return;
+  } else {
+    document.getElementById('ncNet').textContent = yen(r.net);
+    document.getElementById('ncPriceOut').textContent = yen(price);
+    document.getElementById('ncFee').textContent = yen(r.fee) + '（' + feeRate() + '%）';
+    document.getElementById('ncShipOut').textContent = yen(r.ship);
   }
-  document.getElementById('ncNet').textContent = yen(price - fee - ship);
-  document.getElementById('ncFee').textContent = yen(fee) + '（' + rate + '%）';
-  document.getElementById('ncShipOut').textContent = yen(ship);
+  updateBarNet();
 }
-ncSite.addEventListener('change', fillShip);
-ncShip.addEventListener('change', function () { shipCustomToggle(); calc(); });
-[ncPrice, ncRate, ncShipCustom].forEach(function (el) { el.addEventListener('input', calc); });
+function updateBarNet() {
+  var sum = 0;
+  PRICE_DATA.forEach(function (c) { sum += c.price * (held[keyOf(c)] || 0); });
+  document.getElementById('ckNet').textContent = yen(sum > 0 ? netOf(sum).net : 0);
+}
+function syncNet(sum) {
+  if (!ncManual) {
+    ncPrice.value = sum > 0 ? sum : '';
+  }
+  calc();
+}
+ncSite.addEventListener('change', function () {
+  if (ncSite.value === 'mercari') ncRate.value = 10;
+  fillShip();
+});
+ncShip.addEventListener('change', function () {
+  var s = SHIP[ncSite.value][Number(ncShip.value)];
+  if (s && s.fee >= 0) ncShipCustom.value = s.fee;
+  calc();
+});
+ncShipCustom.addEventListener('input', function () {
+  var v = Number(ncShipCustom.value) || 0;
+  var idx = -1;
+  SHIP[ncSite.value].forEach(function (s, i) { if (s.fee === v) idx = i; });
+  if (idx === -1) {
+    SHIP[ncSite.value].forEach(function (s, i) { if (s.fee === -1) idx = i; });
+  }
+  if (idx >= 0) ncShip.value = idx;
+  calc();
+});
+ncRate.addEventListener('input', calc);
+ncPrice.addEventListener('input', function () { ncManual = true; calc(); });
 document.getElementById('ncApply').addEventListener('click', function () {
+  ncManual = false;
   var sum = totals();
-  if (sum > 0) { ncPrice.value = sum; calc(); }
+  ncPrice.value = sum > 0 ? sum : '';
+  calc();
 });
 fillShip();
+totals();
 </script>
 <script>
 if ('serviceWorker' in navigator) {

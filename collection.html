@@ -61,7 +61,7 @@
 <section id="checker">
 <h2>資産額チェッカー</h2>
 <p>手持ちのカードを選んで枚数を入れると、現在の相場（売却済み単品の平均）での合計額が分かります。<strong>選んだ内容はこの端末の中だけに保存され、外部に送信されることはありません。</strong></p>
-<p class="note">対象は、相場が確認できたカード（現在55種）のみです。対象カードは相場の集計に合わせて順次追加します。価格は平均値で目安であり、実際の売買価格を保証するものではありません。実績が1〜2件のカードは「参考値」と表示しています。相場データ：2026年12月16日時点（<a href="allprices.html">全カード相場一覧</a>と同じ集計）。</p>
+<p class="note">対象は、相場が確認できたカード（現在69種）のみです。対象カードは相場の集計に合わせて順次追加します。価格は平均値で目安であり、実際の売買価格を保証するものではありません。実績が1〜2件のカードは「参考値」と表示しています。相場データ：2026年12月17日12時時点（第2弾は売却実績が確認できた14種のみ掲載）。</p>
 <input class="ck-search" id="ckSearch" type="search" placeholder="カード名・番号で探す（例：オデット、E1-30）">
 <div id="ckList"></div>
 <div class="ck-summary">
@@ -137,16 +137,29 @@
 </div>
 <script>
 var PRICE_DATA = [
-  {code:'E1-30', name:'オデットスワン', rarity:'ER', ver:'パラレル', price:41932, count:10},
-  {code:'E1-01', name:'オーロラキスキャミソール', rarity:'PR', ver:'パラレル', price:9889, count:10},
-  {code:'E1-04', name:'オーロラキスリボン', rarity:'PR', ver:'パラレル', price:9851, count:10},
-  {code:'E1-50', name:'ドリームエミネンス', rarity:'ER', ver:'パラレル', price:8421, count:10},
-  {code:'E1-02', name:'オーロラキスドレープスカート', rarity:'PR', ver:'パラレル', price:8293, count:10},
-  {code:'E1-31', name:'リルリボンストーリー', rarity:'ER', ver:'パラレル', price:8248, count:10},
-  {code:'E1-03', name:'オーロラキスバレエシューズ', rarity:'PR', ver:'パラレル', price:8110, count:10},
+  {code:'E2-18', name:'エンジェルアリス', rarity:'ER', ver:'パラレル', price:42999, count:1},
+  {code:'E1-30', name:'オデットスワン', rarity:'ER', ver:'パラレル', price:41702, count:10},
+  {code:'E2-65', name:'羽衣プリンセス', rarity:'ER', ver:'パラレル', price:39999, count:1},
+  {code:'E2-40', name:'スノープリンセス', rarity:'ER', ver:'パラレル', price:37971, count:7},
+  {code:'E2-64', name:'ローズガラスプリンセス', rarity:'ER', ver:'パラレル', price:28888, count:1},
+  {code:'E2-41', name:'ソウルマリオネット', rarity:'ER', ver:'パラレル', price:25000, count:1},
+  {code:'E2-42', name:'ローズボンボントップス', rarity:'PR', ver:'パラレル', price:22000, count:1},
+  {code:'E2-45', name:'ローズボンボンヘアコサージュ', rarity:'PR', ver:'パラレル', price:19999, count:1},
+  {code:'E2-43', name:'ローズボンボンスカート', rarity:'PR', ver:'パラレル', price:19950, count:1},
+  {code:'E2-66', name:'トロピカルバスケットワンショルダー', rarity:'PR', ver:'パラレル', price:18888, count:1},
+  {code:'E2-69', name:'トロピカルバスケットカチューシャ', rarity:'PR', ver:'パラレル', price:14833, count:2},
+  {code:'E2-67', name:'トロピカルバスケットスカート', rarity:'PR', ver:'パラレル', price:13888, count:1},
+  {code:'E2-44', name:'ローズボンボンブーツ', rarity:'PR', ver:'パラレル', price:13333, count:1},
+  {code:'E1-04', name:'オーロラキスリボン', rarity:'PR', ver:'パラレル', price:10195, count:10},
+  {code:'E1-01', name:'オーロラキスキャミソール', rarity:'PR', ver:'パラレル', price:9918, count:10},
+  {code:'E2-68', name:'トロピカルバスケットシューズ', rarity:'PR', ver:'パラレル', price:8888, count:1},
+  {code:'E1-31', name:'リルリボンストーリー', rarity:'ER', ver:'パラレル', price:8766, count:10},
+  {code:'E1-50', name:'ドリームエミネンス', rarity:'ER', ver:'パラレル', price:8466, count:10},
+  {code:'E1-02', name:'オーロラキスドレープスカート', rarity:'PR', ver:'パラレル', price:8264, count:10},
+  {code:'E1-03', name:'オーロラキスバレエシューズ', rarity:'PR', ver:'パラレル', price:8135, count:10},
   {code:'E1-32', name:'オーロラペガサス', rarity:'ER', ver:'パラレル', price:7627, count:10},
-  {code:'E1-36', name:'天の川コズミックカチューシャ', rarity:'PR', ver:'パラレル', price:4405, count:10},
-  {code:'E1-33', name:'天の川コズミックワンショルダー', rarity:'PR', ver:'パラレル', price:4181, count:10},
+  {code:'E1-36', name:'天の川コズミックカチューシャ', rarity:'PR', ver:'パラレル', price:4615, count:10},
+  {code:'E1-33', name:'天の川コズミックワンショルダー', rarity:'PR', ver:'パラレル', price:4257, count:10},
   {code:'E1-34', name:'天の川コズミックスカート', rarity:'PR', ver:'パラレル', price:4133, count:28},
   {code:'E1-35', name:'天の川コズミックブーツ', rarity:'PR', ver:'パラレル', price:4133, count:32},
   {code:'E1-01', name:'オーロラキスキャミソール', rarity:'PR', ver:'通常', price:1962, count:21},
@@ -156,6 +169,7 @@ var PRICE_DATA = [
   {code:'E1-02', name:'オーロラキスドレープスカート', rarity:'PR', ver:'通常', price:1526, count:24},
   {code:'E1-72', name:'サンシャインスターウェイスカート', rarity:'PR', ver:'パラレル', price:1250, count:1},
   {code:'EP-002', name:'レジェンダリールージュティアラ', rarity:'プロモ', ver:'', price:1060, count:12},
+  {code:'E2-64', name:'ローズガラスプリンセス', rarity:'ER', ver:'通常', price:1000, count:1},
   {code:'E1-30', name:'オデットスワン', rarity:'ER', ver:'通常', price:916, count:23},
   {code:'E1-32', name:'オーロラペガサス', rarity:'ER', ver:'通常', price:909, count:6},
   {code:'E1-72', name:'サンシャインスターウェイスカート', rarity:'PR', ver:'通常', price:900, count:15},

@@ -673,3 +673,22 @@ td.spark svg { display: block; }
 .ck-held:empty { display:none; }
 .calc-result table { min-width:0; width:100%; table-layout:fixed; }
 .calc-result th, .calc-result td { overflow-wrap:anywhere; }
+
+/* 改行の孤立防止（2026-12-19）: 最終行1〜2字を避ける */
+h1, h2, h3, .tt-hook, .ng-card p, .env-card, .step h3, .rank-val { text-wrap: balance; }
+p, li, td { text-wrap: pretty; }
+.note a, a[href^="top10-wave"], a[href="allprices.html"], a[href="collection.html"] { white-space: nowrap; }
+/* 資産チェック: カード行を2段化（1段目=名前・メタ全幅、2段目=価格＋数量） */
+body .ck-row { flex-wrap: wrap; row-gap: 6px; }
+body .ck-info { flex: 1 1 100%; }
+body .ck-name { text-wrap: balance; }
+body .ck-meta { overflow-wrap: anywhere; }
+body .ck-price { flex: 0 0 auto; }
+body .ck-qty { margin-left: auto; }
+/* ティア表: 名前列を広げ、見出しの価格帯は2行目に意図的に置く */
+body .tier-row { grid-template-columns: 3.4em 1fr auto; }
+body .tier-name a { display: block; text-wrap: balance; }
+.tier-band { display: block; margin-top: 2px; font-size: 0.82em; font-weight: 700; color: var(--muted); white-space: nowrap; }
+@media (max-width: 480px) {
+  body .tier-row { grid-template-columns: 3.2em 1fr auto; gap: 4px 8px; }
+}

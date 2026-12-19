@@ -2,7 +2,7 @@
    方針: ページ(HTML)はネットワーク優先（相場の更新を確実に表示）、
    CSS・アイコン等の静的ファイルはキャッシュ優先で高速化する。
    取得に失敗しても通常のネットワーク表示にフォールバックし、サイトを壊さない。 */
-var CACHE_NAME = 'aikatsu-guide-v49';
+var CACHE_NAME = 'aikatsu-guide-v50';
 var PRECACHE = [
   './',
   './img/mao-card-bleed.webp',
@@ -81,7 +81,22 @@ self.addEventListener('fetch', function (event) {
     return;
   }
 
-  // 静的ファイルはキャッシュ優先＋裏で更新
+  // JS・CSS・MAO素材はネットワーク優先（旧版と新版の混在で挙動が
+  // おかしくなるのを防ぐ。2026-12-19）。失敗時のみキャッシュ。
+  if (/\.(js|css)$/.test(url.pathname) || /\/img\/mao-[^/]+\.webp$/.test(url.pathname)) {
+    event.respondWith(
+      fetch(req).then(function (res) {
+        var copy = res.clone();
+        caches.open(CACHE_NAME).then(function (cache) { cache.put(req, copy); });
+        return res;
+      }).catch(function () {
+        return caches.match(req);
+      })
+    );
+    return;
+  }
+
+  // その他の静的ファイルはキャッシュ優先＋裏で更新
   event.respondWith(
     caches.match(req, { ignoreSearch: true }).then(function (cached) {
       var network = fetch(req).then(function (res) {

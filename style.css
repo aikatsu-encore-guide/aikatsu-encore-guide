@@ -805,3 +805,20 @@ body .ck-name a.card-link { padding: 4px 0; display: inline-block; }
   .allprice-table td:nth-child(8) { min-width: 6em; }
   .allprice-table td:nth-child(9) a { white-space: nowrap; }
 }
+
+/* MAOナビゲーター（2026-12-19） */
+.mao-widget { display: flex; gap: 12px; align-items: flex-start; background: #fff7fa; border: 1px solid var(--line, #ecdde2); border-radius: 14px; padding: 12px 14px; margin: 16px 0; }
+.mao-fig { position: relative; flex: 0 0 76px; width: 76px; aspect-ratio: 220 / 477; }
+.mao-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.mao-body { flex: 1 1 auto; min-width: 0; }
+.mao-title { margin: 0 0 4px; font-weight: 800; color: var(--accent-deep, #a34a6d); }
+.mao-text p { margin: 0 0 6px; text-wrap: pretty; }
+.mao-meta { margin: 0; font-size: .85em; color: var(--muted, #97828c); }
+.mao-anim-toggle { margin-top: 8px; min-height: 44px; padding: 8px 12px; border: 1px solid var(--line, #ecdde2); border-radius: 999px; background: #fff; color: var(--accent-deep, #a34a6d); font: inherit; font-size: .85em; cursor: pointer; }
+.mao-anim-toggle:focus-visible, .mao-guide-close:focus-visible { outline: 3px solid var(--accent, #c05a7e); outline-offset: 2px; }
+.mao-diag-details summary { cursor: pointer; font-weight: 700; color: var(--accent-deep, #a34a6d); padding: 8px 0; }
+.mao-guide { display: flex; justify-content: space-between; align-items: center; gap: 10px; background: #fff7fa; border: 1px solid var(--line, #ecdde2); border-radius: 12px; padding: 10px 12px; }
+.mao-guide-close { min-height: 44px; padding: 6px 12px; border: 1px solid var(--line, #ecdde2); border-radius: 999px; background: #fff; font: inherit; cursor: pointer; white-space: nowrap; }
+.mao-banner { display: block; width: 100%; height: auto; border-radius: 14px; margin: 12px 0 4px; }
+@media (min-width: 769px) { .mao-fig { flex-basis: 104px; width: 104px; } }
+@media (max-width: 360px) { .mao-fig { flex-basis: 64px; width: 64px; } }

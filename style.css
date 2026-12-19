@@ -718,3 +718,90 @@ h2::after{content:" ★";color:#ff7eb6}
 .chipnav .chip{border:2px solid #ffb6d5;border-radius:999px;background:#fff0f6}
 @media (max-width:480px){.site-header.has-mao{min-height:148px;padding:26px 12px 22px 20px}.site-header .mao-card{height:100%;right:-28px;top:0;border:none;border-radius:0}}
 @media (max-width:360px){.site-header.has-mao{min-height:134px;padding:22px 10px 18px 16px}.site-header.has-mao h1{font-size:1rem;letter-spacing:.02em}.site-header .mao-card{right:-40px}}
+
+/* ===== 操作性・回遊性改善（2026-12-19） ===== */
+/* スマホ固定ナビ（PCでは非表示。既存チップナビ・タイルはそのまま） */
+.bottom-nav, .menu-sheet, .menu-backdrop { display: none; }
+@media (max-width: 768px) {
+  body.has-bottom-nav { padding-bottom: calc(64px + env(safe-area-inset-bottom)); }
+  .bottom-nav {
+    display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 60;
+    background: rgba(255,255,255,.97); border-top: 2px solid #ffb6d5;
+    box-shadow: 0 -3px 14px rgba(192,90,127,.18);
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .bottom-nav-item {
+    flex: 1 1 0; min-height: 56px; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; gap: 1px;
+    color: var(--muted); text-decoration: none; font-size: .72rem; font-weight: 700;
+    background: none; border: none; cursor: pointer; font-family: inherit;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .bottom-nav-item .bn-icon { font-size: 1.25rem; line-height: 1.1; }
+  .bottom-nav-item.is-active { color: var(--accent); }
+  .bottom-nav-item.is-active .bn-icon { color: var(--accent); }
+  .menu-backdrop {
+    display: block; position: fixed; inset: 0; z-index: 61;
+    background: rgba(67,50,60,.45);
+  }
+  .menu-backdrop[hidden] { display: none; }
+  .menu-sheet {
+    display: block; position: fixed; left: 0; right: 0; bottom: 0; z-index: 62;
+    max-height: 78vh; overflow-y: auto; background: #fff;
+    border-top: 3px solid #ffb6d5; border-radius: 20px 20px 0 0;
+    padding: 14px 18px calc(18px + env(safe-area-inset-bottom));
+    box-shadow: 0 -6px 24px rgba(192,90,127,.25);
+  }
+  .menu-sheet[hidden] { display: none; }
+  .menu-sheet-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+  .menu-sheet-head strong { color: #b03a6b; font-size: 1.05rem; }
+  .menu-close { width: 40px; height: 40px; border: 2px solid #ffb6d5; border-radius: 50%; background: #fff0f6; color: var(--accent-deep); font-size: 1rem; cursor: pointer; }
+  .menu-sheet ul { list-style: none; margin: 0; padding: 0; }
+  .menu-sheet li { border-bottom: 1px solid var(--line); }
+  .menu-sheet li:last-child { border-bottom: none; }
+  .menu-sheet a { display: block; padding: 13px 4px; color: var(--ink); text-decoration: none; font-weight: 700; }
+  .menu-sheet a.is-active { color: var(--accent); }
+  /* 資産バーは固定ナビの上に重ねる（競合回避） */
+  body.has-bottom-nav .ck-summary { bottom: calc(64px + env(safe-area-inset-bottom)); z-index: 55; }
+}
+#netcalc, #checker, #prices { scroll-margin-top: 12px; }
+
+/* 検索0件表示 */
+.no-result {
+  text-align: center; padding: 26px 16px; margin: 14px 0;
+  border: 2px dashed #ffb6d5; border-radius: 16px; background: #fff0f6;
+}
+.no-result p { margin: 0 0 12px; font-weight: 700; color: #b03a6b; }
+.no-result-clear {
+  padding: 11px 22px; border: none; border-radius: 999px; cursor: pointer;
+  background: var(--accent); color: #fff; font-weight: 800; font-size: .95rem; font-family: inherit;
+}
+
+/* 全カード相場一覧：版・価格の折り返し防止とタップ範囲 */
+.allprice-table td:nth-child(5), .allprice-table th:nth-child(5),
+.allprice-table td.price, .allprice-table td.num { white-space: nowrap; }
+.allprice-table td:nth-child(2) { min-width: 9em; }
+.allprice-table a.card-link { display: inline-block; padding: 8px 2px; margin: -8px 0; }
+.allprice-table tr.row-tappable { cursor: pointer; }
+.allprice-table tr.row-tappable:hover td { background: #fdf2f5; }
+@media (min-width: 769px) {
+  .allprice-table { width: 100%; }
+  .allprice-table td:nth-child(2) { min-width: 9em; }
+}
+
+/* カードリスト：個別ページへの相場リンク */
+.card-price-links { display: flex; flex-wrap: wrap; gap: 4px 10px; margin-top: 3px; font-size: .82em; }
+.card-price-links a { color: var(--accent); font-weight: 700; padding: 4px 0; }
+
+/* 資産チェック：増減ボタンを押しやすく（44px）、名前リンク */
+body .ck-btn { width: 44px; height: 44px; font-size: 22px; touch-action: manipulation; }
+body .ck-name a.card-link { padding: 4px 0; display: inline-block; }
+.ck-summary .ck-cond-link { white-space: nowrap; }
+
+@media (min-width: 769px) {
+  .allprice-table { font-size: .92rem; }
+  .allprice-table th, .allprice-table td { padding: 8px 6px; }
+  .allprice-table td:nth-child(7) { white-space: normal; min-width: 9em; }
+  .allprice-table td:nth-child(8) { min-width: 6em; }
+  .allprice-table td:nth-child(9) a { white-space: nowrap; }
+}

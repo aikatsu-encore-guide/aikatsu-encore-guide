@@ -2,7 +2,7 @@
    方針: ページ(HTML)はネットワーク優先（相場の更新を確実に表示）、
    CSS・アイコン等の静的ファイルはキャッシュ優先で高速化する。
    取得に失敗しても通常のネットワーク表示にフォールバックし、サイトを壊さない。 */
-var CACHE_NAME = 'aikatsu-guide-v33';
+var CACHE_NAME = 'aikatsu-guide-v34';
 var PRECACHE = [
   './',
   './cards',
@@ -19,6 +19,7 @@ var PRECACHE = [
   './system',
   './about',
   './privacy',
+  './guide',
   './style.css',
   './manifest.webmanifest',
   './icons/icon-192.png',

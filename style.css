@@ -705,7 +705,7 @@ a.card-link:hover { color: var(--accent); }
 /* Mao新デザイン・B案 公式寄り華やか（2026-12-19） */
 body{background-color:#fff5fa;background-image:radial-gradient(circle,rgba(255,150,200,.35) 2px,transparent 3px),radial-gradient(circle,rgba(255,210,110,.4) 2px,transparent 3px);background-size:72px 72px,110px 110px;background-position:0 0,36px 50px}
 .site-header{background:linear-gradient(90deg,#ff7eb6,#c05a7f 55%,#8e6cc8)}
-.site-header.has-mao{min-height:176px}.site-header .mao-new{height:170px;width:auto;right:6px;bottom:0;filter:drop-shadow(0 4px 8px rgba(120,20,80,.28))}
+.site-header.has-mao{min-height:184px}.site-header .mao-card{height:156px;width:auto;right:12px;bottom:10px;border:3px solid #ffd76e;border-radius:16px;box-shadow:0 5px 14px rgba(120,20,80,.32);object-fit:cover}
 .navtile{background:linear-gradient(180deg,#fff,#fff0f6);border:2px solid #ffb6d5;border-radius:22px;box-shadow:0 2px 8px rgba(255,126,182,.20)}
 .asset-banner{background:linear-gradient(135deg,#ff8fbf,#c05a7f 60%,#9b7ed9);border:3px solid #ffd76e;border-radius:26px}
 section{border:1px solid #f3c3d7;border-radius:20px;box-shadow:0 3px 12px rgba(255,126,182,.12)}
@@ -714,4 +714,4 @@ h2::before{content:"★ ";color:#e5a812}
 h2::after{content:" ★";color:#ff7eb6}
 .rank-badge{border-radius:50%}
 .chipnav .chip{border:2px solid #ffb6d5;border-radius:999px;background:#fff0f6}
-@media (max-width:480px){.site-header.has-mao{min-height:168px}.site-header .mao-new{height:162px;right:2px}}
+@media (max-width:480px){.site-header.has-mao{min-height:176px}.site-header .mao-card{height:148px;right:8px;bottom:8px;border-width:3px;border-radius:14px}}

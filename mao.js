@@ -144,13 +144,13 @@
     /* ハート形成：v5 motion_00〜40 の連続13コマ（55ms/コマ＝約0.66秒で形成、
        v5の形成時間2.03〜2.68秒と同等）→笑顔保持約1.2秒→逆再生で復帰。
        スプライトと保持用笑顔の両方をデコードしてから開始する。 */
-    var FRAMES = 13, FRAME_MS = 55, HOLD_MS = 1200;
+    var FRAMES = 13, FRAME_MS = 55, HOLD_MS = 1500;
     function heart(holdName) {
       if (!animOn || active !== state || !state.visible || document.hidden || Date.now() < state.busyUntil) return;
       var seq = ++state.seq;
       var leg = FRAME_MS * (FRAMES - 1);
       state.busyUntil = Date.now() + leg * 2 + HOLD_MS + 400;
-      Promise.all([decodeEl(sprite, srcOf('heart-sprite')), preload(holdName || 'smile')]).then(function (r) {
+      Promise.all([decodeEl(sprite, srcOf('heart-sprite')), preload(holdName || 'smile'), preload('wink')]).then(function (r) {
         if (!r[0] || !animOn || active !== state || seq !== state.seq || !state.visible || document.hidden) {
           if (seq === state.seq) state.busyUntil = 0;
           return;
@@ -171,7 +171,11 @@
           } else if (t < leg + HOLD_MS) {
             if (phase !== 'hold') {
               phase = 'hold';
+              /* ハート完成→笑顔0.6秒→首を傾げてウインク0.9秒（2026-12-19） */
               showBuf(holdName || 'smile', HOLD_MS, seq);
+              setTimeout(function () {
+                if (animOn && active === state && seq === state.seq) showBuf('wink', HOLD_MS, seq);
+              }, 600);
             }
           } else if (t < leg * 2 + HOLD_MS) {
             if (phase !== 'out') { phase = 'out'; }

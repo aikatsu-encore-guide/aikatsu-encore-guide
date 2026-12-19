@@ -698,3 +698,6 @@ body .tier-name a { display: block; text-wrap: balance; }
 }
 /* トップのバナー全体リンクは改行可（リンクnowrapの例外） */
 a.asset-banner, a.top10-total { white-space: normal; }
+/* カード個別ページへの内部リンク（2026-12-19） */
+a.card-link { color: inherit; text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; }
+a.card-link:hover { color: var(--accent); }

@@ -30,6 +30,7 @@
 .ck-summary .total { font-size: 1.05em; font-weight: 800; white-space: nowrap; }
 .ck-summary .net-amt { font-size: 1.05em; font-weight: 800; white-space: nowrap; }
 .ck-summary .ck-count-label { font-size: 0.9em; }
+.ck-summary .ck-date { flex: 1 1 auto; font-size: 0.82em; opacity: 0.92; white-space: nowrap; }
 .calc-cond { margin-top: 12px; }
 .calc-cond summary { font-weight: 700; color: var(--accent); cursor: pointer; padding: 6px 0; }
 .calc-cond .calc-grid { margin-top: 8px; }
@@ -99,6 +100,7 @@
   <span><span class="amt-label">資産額</span> <span class="total" id="ckTotal">¥0</span></span>
   <span><span class="amt-label">手取り</span> <span class="net-amt" id="ckNet">¥0</span></span>
   <span class="ck-count-label" id="ckCount">0種・0枚</span>
+  <span class="ck-date" id="ckDataDate">相場データ：2026年12月18日14時時点</span>
   <button class="ck-reset" id="ckReset" type="button">リセット</button>
 </div>
 <p class="note">手取りは、資産額をまとめて1件で売った場合の目安です（初期条件：メルカリ・手数料10%・送料210円）。販売条件は下の<a href="#netcalc">手取り計算</a>で変更できます。</p>
@@ -251,6 +253,12 @@ var PRICE_DATA = [
   {code:'E1-79', name:'サンセットスターウェイトップス', rarity:'PR', ver:'通常', price:516, count:12}
 ]
 function yen(n) { return '¥' + n.toLocaleString('ja-JP'); }
+// 集計日時を資産額バーにも常時表示する（正は使い方注記の「相場データ：」表記）
+(function () {
+  var m = document.body.textContent.match(/相場データ：([^（\n]+時点)/);
+  var el = document.getElementById('ckDataDate');
+  if (m && el) el.textContent = '相場データ：' + m[1].trim();
+})();
 function keyOf(c) { return c.code + '|' + c.ver; }
 
 var LS_KEY = 'aikatsu-collection-v1';

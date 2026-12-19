@@ -27,9 +27,10 @@
     box.className = 'mao-widget';
     box.innerHTML =
       '<div class="mao-fig" aria-hidden="true">' +
-      '<img class="mao-img mao-base" src="' + prefix + 'img/mao-base.webp" alt="" width="192" height="240" loading="lazy" decoding="async">' +
-      '<img class="mao-img mao-alt" alt="" width="192" height="240" decoding="async">' +
-      '<img class="mao-sprite" alt="" width="2640" height="220" decoding="async">' +
+      '<img class="mao-img mao-base" src="' + prefix + 'img/mao-base.webp?v=full1" alt="" width="220" height="477" loading="lazy" decoding="async">' +
+      '<img class="mao-img mao-alt" alt="" width="220" height="477" decoding="async">' +
+      '<img class="mao-img mao-alt mao-alt2" alt="" width="220" height="477" decoding="async">' +
+      '<img class="mao-sprite" alt="" width="2145" height="358" decoding="async">' +
       '</div>' +
       '<div class="mao-body"><p class="mao-title">' + esc(title) + '</p>' +
       '<div class="mao-text"></div>' +
@@ -38,74 +39,136 @@
       (animOn ? 'MAOのアニメーションを停止' : 'MAOのアニメーションを再生') + '</button></div>';
     var fig = box.querySelector('.mao-fig');
     var base = box.querySelector('.mao-base');
-    var alt = box.querySelector('.mao-alt');
+    var bufs = [box.querySelector('.mao-alt'), box.querySelector('.mao-alt2')];
     var sprite = box.querySelector('.mao-sprite');
-    var state = { root: box, base: base, alt: alt, visible: false, timer: null, busyUntil: 0, raf: 0 };
+    var state = { root: box, base: base, visible: false, timer: null, heartTimer: null, busyUntil: 0, raf: 0, seq: 0, front: -1 };
     if (!active) active = state;
-    /* 差分は全て同一キャンバス・同一クロップ（v5素材を共通座標で合成）。
-       切替先をプリロード＋デコードしてから重ねるので、空白・ちらつき・
-       顔の拡大や位置ずれが起きない。基本画像は常時下に残す。 */
-    var cache = {};
-    function preload(src) {
-      if (!cache[src]) {
-        cache[src] = new Promise(function (resolve) {
-          var im = new Image();
-          im.onload = function () {
-            if (im.decode) im.decode().then(resolve, resolve); else resolve();
-          };
-          im.onerror = resolve;
-          im.src = src;
-        });
-      }
-      return cache[src];
-    }
-    function show(name, ms) {
-      if (!animOn || active !== state) return;
-      var src = prefix + 'img/mao-' + name + '.webp';
-      state.busyUntil = Date.now() + ms;
-      preload(src).then(function () {
-        if (!animOn || active !== state || Date.now() >= state.busyUntil) return;
-        if (alt.getAttribute('src') !== src) alt.src = src;
-        alt.classList.add('is-on');
-        setTimeout(function () {
-          if (Date.now() >= state.busyUntil - 20) alt.classList.remove('is-on');
-        }, Math.max(0, state.busyUntil - Date.now()));
+    /* 全身表示（2026-12-19再修正）：基本・まばたき・笑顔・ウインク・
+       ハート連続フレームは全て頭頂〜靴の共通全身キャンバス（220x477、
+       スプライト各コマ165x358で同一縦横比）。基本全身画像は常時最下層に
+       残し、決して非表示にしない。切替先は表示用バッファ要素そのものへ
+       読み込み、デコード完了を確認してから requestAnimationFrame 内で
+       旧フレームと同一タイミングで入れ替える（原子的な切替）。
+       読み込み・デコード失敗時は現在表示中の画像を維持する。
+       opacityのトランジションは使わない（半透明の二重像・消失感の防止）。 */
+    var VER = '?v=full1';
+    function srcOf(name) { return prefix + 'img/mao-' + name + '.webp' + VER; }
+    function decodeEl(el, src) {
+      return new Promise(function (resolve) {
+        if (el.getAttribute('src') === src && el.complete && el.naturalWidth > 0) {
+          if (el.decode) el.decode().then(function () { resolve(true); }, function () { resolve(true); });
+          else resolve(true);
+          return;
+        }
+        var done = false;
+        function ok() {
+          if (done) return; done = true;
+          if (el.decode) el.decode().then(function () { resolve(true); }, function () { resolve(el.naturalWidth > 0); });
+          else resolve(el.naturalWidth > 0);
+        }
+        function ng() { if (!done) { done = true; resolve(false); } }
+        el.addEventListener('load', ok, { once: true });
+        el.addEventListener('error', ng, { once: true });
+        el.src = src;
+        if (el.complete && el.naturalWidth > 0) ok();
       });
     }
-    /* ハート形成：v5 motion_00〜40 の連続フレーム（15枚スプライト）を
-       順再生→笑顔保持→逆再生で基本姿勢へ戻す。顔座標は全フレーム共通。 */
-    var FRAMES = 15;
-    function heart(holdName, holdMs) {
+    var preloaded = {};
+    function preload(name) {
+      if (!preloaded[name]) {
+        var im = new Image();
+        preloaded[name] = new Promise(function (resolve) {
+          im.onload = function () {
+            if (im.decode) im.decode().then(function () { resolve(true); }, function () { resolve(true); });
+            else resolve(true);
+          };
+          im.onerror = function () { resolve(false); };
+          im.src = srcOf(name);
+        });
+      }
+      return preloaded[name];
+    }
+    function preloadAll() {
+      ['blink', 'smile', 'wink', 'heart-sprite'].forEach(preload);
+    }
+    /* バッファへ差分を表示。ms>0ならその後に基本姿勢へ戻す。 */
+    function showBuf(name, ms, seq) {
+      var idx = state.front === 0 ? 1 : 0;
+      var buf = bufs[idx];
+      return decodeEl(buf, srcOf(name)).then(function (ok) {
+        if (!ok || !animOn || active !== state || seq !== state.seq) return false;
+        return new Promise(function (resolve) {
+          requestAnimationFrame(function () {
+            if (!animOn || active !== state || seq !== state.seq) { resolve(false); return; }
+            buf.classList.add('is-on');
+            bufs[1 - idx].classList.remove('is-on');
+            sprite.classList.remove('is-on');
+            state.front = idx;
+            resolve(true);
+          });
+        });
+      });
+    }
+    function clearFront() {
+      bufs.forEach(function (b) { b.classList.remove('is-on'); });
+      sprite.classList.remove('is-on');
+      sprite.style.transform = 'translateX(0)';
+      state.front = -1;
+    }
+    function show(name, ms) {
       if (!animOn || active !== state || Date.now() < state.busyUntil) return;
-      var src = prefix + 'img/mao-heart-sprite.webp';
-      var total = 55 * (FRAMES - 1) * 2 + (holdMs || 700);
-      state.busyUntil = Date.now() + total;
-      preload(src).then(function () {
-        if (!animOn || active !== state || !state.visible || document.hidden) { state.busyUntil = 0; return; }
-        if (sprite.getAttribute('src') !== src) sprite.src = src;
+      var seq = ++state.seq;
+      state.busyUntil = Date.now() + ms;
+      showBuf(name, ms, seq).then(function (ok) {
+        if (!ok) { if (seq === state.seq) state.busyUntil = 0; return; }
+        setTimeout(function () {
+          if (seq === state.seq) { clearFront(); state.busyUntil = 0; }
+        }, ms);
+      });
+    }
+    /* ハート形成：v5 motion_00〜40 の連続13コマ（55ms/コマ＝約0.66秒で形成、
+       v5の形成時間2.03〜2.68秒と同等）→笑顔保持約1.2秒→逆再生で復帰。
+       スプライトと保持用笑顔の両方をデコードしてから開始する。 */
+    var FRAMES = 13, FRAME_MS = 55, HOLD_MS = 1200;
+    function heart(holdName) {
+      if (!animOn || active !== state || !state.visible || document.hidden || Date.now() < state.busyUntil) return;
+      var seq = ++state.seq;
+      var leg = FRAME_MS * (FRAMES - 1);
+      state.busyUntil = Date.now() + leg * 2 + HOLD_MS + 400;
+      Promise.all([decodeEl(sprite, srcOf('heart-sprite')), preload(holdName || 'smile')]).then(function (r) {
+        if (!r[0] || !animOn || active !== state || seq !== state.seq || !state.visible || document.hidden) {
+          if (seq === state.seq) state.busyUntil = 0;
+          return;
+        }
         var start = performance.now();
-        var hold = holdMs || 700;
-        var leg = 55 * (FRAMES - 1);
+        var phase = '';
         function tick(now) {
-          if (!animOn || active !== state) { sprite.classList.remove('is-on'); return; }
+          if (!animOn || active !== state || seq !== state.seq) return;
           var t = now - start;
           if (t < leg) {
-            alt.classList.remove('is-on');
-            sprite.style.transform = 'translateX(' + (-Math.min(FRAMES - 1, Math.floor(t / 55)) * (100 / FRAMES)) + '%)';
-            sprite.classList.add('is-on');
-          } else if (t < leg + hold) {
-            sprite.classList.remove('is-on');
-            var hsrc = prefix + 'img/mao-' + (holdName || 'smile') + '.webp';
-            if (alt.getAttribute('src') !== hsrc) alt.src = hsrc;
-            alt.classList.add('is-on');
-          } else if (t < leg * 2 + hold) {
-            alt.classList.remove('is-on');
-            var back = Math.floor((t - leg - hold) / 55);
+            if (phase !== 'in') { phase = 'in'; }
+            sprite.style.transform = 'translateX(' + (-Math.min(FRAMES - 1, Math.floor(t / FRAME_MS)) * (100 / FRAMES)) + '%)';
+            if (!sprite.classList.contains('is-on')) {
+              sprite.classList.add('is-on');
+              bufs.forEach(function (b) { b.classList.remove('is-on'); });
+              state.front = -1;
+            }
+          } else if (t < leg + HOLD_MS) {
+            if (phase !== 'hold') {
+              phase = 'hold';
+              showBuf(holdName || 'smile', HOLD_MS, seq);
+            }
+          } else if (t < leg * 2 + HOLD_MS) {
+            if (phase !== 'out') { phase = 'out'; }
+            var back = Math.floor((t - leg - HOLD_MS) / FRAME_MS);
             sprite.style.transform = 'translateX(' + (-Math.max(0, FRAMES - 1 - back) * (100 / FRAMES)) + '%)';
-            sprite.classList.add('is-on');
+            if (!sprite.classList.contains('is-on')) {
+              sprite.classList.add('is-on');
+              bufs.forEach(function (b) { b.classList.remove('is-on'); });
+              state.front = -1;
+            }
           } else {
-            sprite.classList.remove('is-on');
-            sprite.style.transform = 'translateX(0)';
+            clearFront();
             state.busyUntil = 0;
             return;
           }
@@ -114,15 +177,14 @@
         state.raf = requestAnimationFrame(tick);
       });
     }
-    state.react = function (name, ms) {
-      if (name === 'wink') show('wink', ms || 700);
-      else heart('smile', ms || 700);
+    state.react = function (name) {
+      if (name === 'wink') show('wink', 900);
+      else heart('smile');
     };
     state.stopAll = function () {
+      state.seq++;
       cancelAnimationFrame(state.raf);
-      alt.classList.remove('is-on');
-      sprite.classList.remove('is-on');
-      sprite.style.transform = 'translateX(0)';
+      clearFront();
       state.busyUntil = 0;
     };
     function blinkLoop() {
@@ -133,12 +195,23 @@
         blinkLoop();
       }, 4000 + Math.random() * 4000);
     }
-    state.startBlink = blinkLoop;
+    /* 閲覧中は約20秒間隔でハート動作を再び見せる（画面外・非表示では再生しない） */
+    function heartLoop() {
+      clearTimeout(state.heartTimer);
+      if (!animOn || active !== state) return;
+      state.heartTimer = setTimeout(function () {
+        if (state.visible && !document.hidden) heart('smile');
+        heartLoop();
+      }, 20000);
+    }
+    state.startBlink = function () { blinkLoop(); heartLoop(); };
     if ('IntersectionObserver' in window) {
       new IntersectionObserver(function (es) {
         state.visible = es[0].isIntersecting;
+        if (state.visible && animOn && active === state) preloadAll();
+        if (!state.visible && active === state) state.stopAll();
       }, { threshold: 0.2 }).observe(fig);
-    } else { state.visible = true; }
+    } else { state.visible = true; if (animOn) preloadAll(); }
     box.querySelector('.mao-anim-toggle').addEventListener('click', function () {
       animOn = !animOn;
       try { localStorage.setItem(ANIM_KEY, animOn ? 'on' : 'off'); } catch (e) {}
@@ -146,8 +219,8 @@
         b.textContent = animOn ? 'MAOのアニメーションを停止' : 'MAOのアニメーションを再生';
         b.setAttribute('aria-pressed', animOn ? 'true' : 'false');
       });
-      if (!animOn) { state.stopAll(); clearTimeout(state.timer); }
-      else { blinkLoop(); state.react('smile', 700); }
+      if (!animOn) { state.stopAll(); clearTimeout(state.timer); clearTimeout(state.heartTimer); }
+      else { preloadAll(); state.startBlink(); state.react('smile'); }
     });
     return { box: box, text: box.querySelector('.mao-text'), meta: box.querySelector('.mao-meta'), state: state };
   }
@@ -160,7 +233,7 @@
     var fig = state.root.querySelector('.mao-fig');
     function go() {
       try { sessionStorage.setItem('mao-first-shown', '1'); } catch (e) {}
-      setTimeout(function () { state.react('smile', 900); }, 350);
+      setTimeout(function () { state.react('smile'); }, 350);
     }
     if ('IntersectionObserver' in window) {
       var io = new IntersectionObserver(function (es) {
@@ -236,7 +309,7 @@
     var line = w.text.querySelector('.mao-diag-line');
     var body = w.text.querySelector('.mao-diag-body');
     var details = w.text.querySelector('.mao-diag-details');
-    details.addEventListener('toggle', function () { if (details.open) w.state.react('smile', 700); });
+    details.addEventListener('toggle', function () { if (details.open) w.state.react('smile'); });
 
     function slugHref(c) {
       var row = document.querySelectorAll('.ck-row')[PRICE_DATA.indexOf(c)];
@@ -293,7 +366,7 @@
       if (e.target.closest('.ck-btn') || e.target.closest('#ckReset')) {
         setTimeout(render, 30);
         var now = Date.now();
-        if (now - lastReact > 900) { lastReact = now; w.state.react('smile', 600); }
+        if (now - lastReact > 900) { lastReact = now; w.state.react('smile'); }
       }
     });
     document.addEventListener('change', function (e) {

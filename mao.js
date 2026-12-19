@@ -16,6 +16,21 @@
     animOn = saved === null ? !reduced : saved === 'on';
   } catch (e) { animOn = !reduced; }
 
+  /* 配置の要だけはJS側にも持つ（2026-12-19）。style.cssが旧キャッシュの
+     まま新素材だけ来ると、切り抜きが効かず分身が横切るため。 */
+  var crit = document.createElement('style');
+  crit.textContent =
+    '.mao-widget{display:flex;gap:10px;align-items:flex-start;background:#fff7fa;border:1px solid #ecdde2;border-radius:14px;padding:12px;margin:16px 0}' +
+    '.mao-fig{position:relative;flex:0 0 80px;width:80px;aspect-ratio:220/477;overflow:hidden}' +
+    '.mao-img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}' +
+    '.mao-alt{opacity:0}.mao-alt.is-on{opacity:1}' +
+    '.mao-sprite{position:absolute;top:0;left:0;width:1300%;max-width:none;height:100%;opacity:0;pointer-events:none}' +
+    '.mao-sprite.is-on{opacity:1}' +
+    '.mao-body{flex:1 1 auto;min-width:0}' +
+    '@media(min-width:769px){.mao-fig{flex-basis:104px;width:104px}}' +
+    '@media(max-width:360px){.mao-fig{flex-basis:72px;width:72px}}';
+  document.head.appendChild(crit);
+
   function yen(n) { return n.toLocaleString('ja-JP') + '円'; }
   function num(s) { var m = String(s || '').replace(/,/g, '').match(/-?\d+/); return m ? parseInt(m[0], 10) : null; }
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }

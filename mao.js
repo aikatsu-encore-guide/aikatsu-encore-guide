@@ -106,6 +106,10 @@
     function preloadAll() {
       ['blink', 'smile', 'wink', 'heart-sprite'].forEach(preload);
     }
+    /* 差分・スプライト表示中は基本姿勢を消す（2026-12-19）。
+       透過画像の下に基本姿勢が残ると、ハートの背後に下ろした手が
+       透けて見える。切替は同一フレームで行うので消失はしない。 */
+    function setBase(on) { base.style.visibility = on ? '' : 'hidden'; }
     /* バッファへ差分を表示。ms>0ならその後に基本姿勢へ戻す。 */
     function showBuf(name, ms, seq) {
       var idx = state.front === 0 ? 1 : 0;
@@ -118,6 +122,7 @@
             buf.classList.add('is-on');
             bufs[1 - idx].classList.remove('is-on');
             sprite.classList.remove('is-on');
+            setBase(false);
             state.front = idx;
             resolve(true);
           });
@@ -127,6 +132,7 @@
     function clearFront() {
       bufs.forEach(function (b) { b.classList.remove('is-on'); });
       sprite.classList.remove('is-on');
+      setBase(true);
       sprite.style.transform = 'translateX(0)';
       state.front = -1;
     }
@@ -166,6 +172,7 @@
             if (!sprite.classList.contains('is-on')) {
               sprite.classList.add('is-on');
               bufs.forEach(function (b) { b.classList.remove('is-on'); });
+              setBase(false);
               state.front = -1;
             }
           } else if (t < leg + HOLD_MS) {
@@ -184,6 +191,7 @@
             if (!sprite.classList.contains('is-on')) {
               sprite.classList.add('is-on');
               bufs.forEach(function (b) { b.classList.remove('is-on'); });
+              setBase(false);
               state.front = -1;
             }
           } else {

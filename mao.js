@@ -27,8 +27,9 @@
     box.className = 'mao-widget';
     box.innerHTML =
       '<div class="mao-fig" aria-hidden="true">' +
-      '<img class="mao-img mao-base" src="' + prefix + 'img/mao-base.webp" alt="" width="220" height="477" loading="lazy" decoding="async">' +
-      '<img class="mao-img mao-alt" alt="" width="220" height="477" loading="lazy" decoding="async" hidden>' +
+      '<img class="mao-img mao-base" src="' + prefix + 'img/mao-base.webp" alt="" width="192" height="240" loading="lazy" decoding="async">' +
+      '<img class="mao-img mao-alt" alt="" width="192" height="240" decoding="async">' +
+      '<img class="mao-sprite" alt="" width="2640" height="220" decoding="async">' +
       '</div>' +
       '<div class="mao-body"><p class="mao-title">' + esc(title) + '</p>' +
       '<div class="mao-text"></div>' +
@@ -38,18 +39,92 @@
     var fig = box.querySelector('.mao-fig');
     var base = box.querySelector('.mao-base');
     var alt = box.querySelector('.mao-alt');
-    var state = { root: box, base: base, alt: alt, visible: false, timer: null, busyUntil: 0 };
+    var sprite = box.querySelector('.mao-sprite');
+    var state = { root: box, base: base, alt: alt, visible: false, timer: null, busyUntil: 0, raf: 0 };
     if (!active) active = state;
+    /* 差分は全て同一キャンバス・同一クロップ（v5素材を共通座標で合成）。
+       切替先をプリロード＋デコードしてから重ねるので、空白・ちらつき・
+       顔の拡大や位置ずれが起きない。基本画像は常時下に残す。 */
+    var cache = {};
+    function preload(src) {
+      if (!cache[src]) {
+        cache[src] = new Promise(function (resolve) {
+          var im = new Image();
+          im.onload = function () {
+            if (im.decode) im.decode().then(resolve, resolve); else resolve();
+          };
+          im.onerror = resolve;
+          im.src = src;
+        });
+      }
+      return cache[src];
+    }
     function show(name, ms) {
       if (!animOn || active !== state) return;
-      alt.src = prefix + 'img/mao-' + name + '.webp';
-      alt.hidden = false; base.style.visibility = 'hidden';
+      var src = prefix + 'img/mao-' + name + '.webp';
       state.busyUntil = Date.now() + ms;
-      setTimeout(function () {
-        if (Date.now() >= state.busyUntil - 20) { alt.hidden = true; base.style.visibility = ''; }
-      }, ms);
+      preload(src).then(function () {
+        if (!animOn || active !== state || Date.now() >= state.busyUntil) return;
+        if (alt.getAttribute('src') !== src) alt.src = src;
+        alt.classList.add('is-on');
+        setTimeout(function () {
+          if (Date.now() >= state.busyUntil - 20) alt.classList.remove('is-on');
+        }, Math.max(0, state.busyUntil - Date.now()));
+      });
     }
-    state.react = function (name, ms) { show(name || 'smile', ms || 700); };
+    /* ハート形成：v5 motion_00〜40 の連続フレーム（15枚スプライト）を
+       順再生→笑顔保持→逆再生で基本姿勢へ戻す。顔座標は全フレーム共通。 */
+    var FRAMES = 15;
+    function heart(holdName, holdMs) {
+      if (!animOn || active !== state || Date.now() < state.busyUntil) return;
+      var src = prefix + 'img/mao-heart-sprite.webp';
+      var total = 55 * (FRAMES - 1) * 2 + (holdMs || 700);
+      state.busyUntil = Date.now() + total;
+      preload(src).then(function () {
+        if (!animOn || active !== state || !state.visible || document.hidden) { state.busyUntil = 0; return; }
+        if (sprite.getAttribute('src') !== src) sprite.src = src;
+        var start = performance.now();
+        var hold = holdMs || 700;
+        var leg = 55 * (FRAMES - 1);
+        function tick(now) {
+          if (!animOn || active !== state) { sprite.classList.remove('is-on'); return; }
+          var t = now - start;
+          if (t < leg) {
+            alt.classList.remove('is-on');
+            sprite.style.transform = 'translateX(' + (-Math.min(FRAMES - 1, Math.floor(t / 55)) * (100 / FRAMES)) + '%)';
+            sprite.classList.add('is-on');
+          } else if (t < leg + hold) {
+            sprite.classList.remove('is-on');
+            var hsrc = prefix + 'img/mao-' + (holdName || 'smile') + '.webp';
+            if (alt.getAttribute('src') !== hsrc) alt.src = hsrc;
+            alt.classList.add('is-on');
+          } else if (t < leg * 2 + hold) {
+            alt.classList.remove('is-on');
+            var back = Math.floor((t - leg - hold) / 55);
+            sprite.style.transform = 'translateX(' + (-Math.max(0, FRAMES - 1 - back) * (100 / FRAMES)) + '%)';
+            sprite.classList.add('is-on');
+          } else {
+            sprite.classList.remove('is-on');
+            sprite.style.transform = 'translateX(0)';
+            state.busyUntil = 0;
+            return;
+          }
+          state.raf = requestAnimationFrame(tick);
+        }
+        state.raf = requestAnimationFrame(tick);
+      });
+    }
+    state.react = function (name, ms) {
+      if (name === 'wink') show('wink', ms || 700);
+      else heart('smile', ms || 700);
+    };
+    state.stopAll = function () {
+      cancelAnimationFrame(state.raf);
+      alt.classList.remove('is-on');
+      sprite.classList.remove('is-on');
+      sprite.style.transform = 'translateX(0)';
+      state.busyUntil = 0;
+    };
     function blinkLoop() {
       clearTimeout(state.timer);
       if (!animOn || active !== state) return;
@@ -71,7 +146,7 @@
         b.textContent = animOn ? 'MAOのアニメーションを停止' : 'MAOのアニメーションを再生';
         b.setAttribute('aria-pressed', animOn ? 'true' : 'false');
       });
-      if (!animOn) { alt.hidden = true; base.style.visibility = ''; clearTimeout(state.timer); }
+      if (!animOn) { state.stopAll(); clearTimeout(state.timer); }
       else { blinkLoop(); state.react('smile', 700); }
     });
     return { box: box, text: box.querySelector('.mao-text'), meta: box.querySelector('.mao-meta'), state: state };
@@ -79,8 +154,20 @@
   function firstShow(state) {
     state.startBlink();
     var once = false;
-    try { once = sessionStorage.getItem('mao-first-shown') === '1'; sessionStorage.setItem('mao-first-shown', '1'); } catch (e) {}
-    if (!once) setTimeout(function () { state.react('smile', 1200); }, 350);
+    try { once = sessionStorage.getItem('mao-first-shown') === '1'; } catch (e) {}
+    if (once || !animOn) return;
+    /* 表示領域内に現れた初回のみハート動作（画面外では再生しない） */
+    var fig = state.root.querySelector('.mao-fig');
+    function go() {
+      try { sessionStorage.setItem('mao-first-shown', '1'); } catch (e) {}
+      setTimeout(function () { state.react('smile', 900); }, 350);
+    }
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (es) {
+        if (es[0].isIntersecting) { io.disconnect(); go(); }
+      }, { threshold: 0.35 });
+      io.observe(fig);
+    } else { go(); }
   }
 
   /* ---------- トップ：MAOの相場レポート（トップ10表から生成） ---------- */
@@ -299,7 +386,7 @@
   }
 
   document.addEventListener('visibilitychange', function () {
-    if (active && document.hidden) { active.alt.hidden = true; active.base.style.visibility = ''; }
+    if (active && document.hidden) { active.stopAll(); }
   });
 
   topReport();

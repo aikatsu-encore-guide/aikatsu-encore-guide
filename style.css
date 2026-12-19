@@ -696,3 +696,5 @@ body .tier-name a { display: block; text-wrap: balance; }
 @media (max-width: 480px) {
   body .tier-row { grid-template-columns: 3.2em 1fr auto; gap: 4px 8px; }
 }
+/* トップのバナー全体リンクは改行可（リンクnowrapの例外） */
+a.asset-banner, a.top10-total { white-space: normal; }

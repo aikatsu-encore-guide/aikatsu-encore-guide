@@ -93,14 +93,14 @@
 <div class="ck-held" id="ckHeld"></div>
 <details class="more"><summary>使い方と注意</summary>
 <p>手持ちのカードを選んで枚数を入れると、現在の相場（売却済み単品の平均）での合計額が分かります。<strong>選んだ内容はこの端末の中だけに保存され、外部に送信されることはありません。</strong></p>
-<p class="note">対象は、相場が確認できたカード（現在72種）のみです。対象カードは相場の集計に合わせて順次追加します。価格は平均値で目安であり、実際の売買価格を保証するものではありません。実績が1〜2件のカードは「参考値」と表示しています。平均の母集団はカードで異なります。総合トップ10で追跡しているカードは直近最大10件の平均、それ以外のカードは記録済み全件の平均です。表の件数は確認できた売却実績の総数です。相場データ：2026年12月24日14時時点（第2弾は売却実績が確認できた16種のみ掲載）。</p>
+<p class="note">対象は、相場が確認できたカード（現在72種）のみです。対象カードは相場の集計に合わせて順次追加します。価格は平均値で目安であり、実際の売買価格を保証するものではありません。実績が1〜2件のカードは「参考値」と表示しています。平均の母集団はカードで異なります。総合トップ10で追跡しているカードは直近最大10件の平均、それ以外のカードは記録済み全件の平均です。表の件数は確認できた売却実績の総数です。相場データ：2026年12月25日14時時点（第2弾は売却実績が確認できた16種のみ掲載）。</p>
 </details>
 <div id="ckList"></div>
 <div class="ck-summary">
   <span><span class="amt-label">資産額</span> <span class="total" id="ckTotal">¥0</span></span>
   <span><span class="amt-label">手取り</span> <span class="net-amt" id="ckNet">¥0</span></span>
   <span class="ck-count-label" id="ckCount">0種・0枚</span>
-  <span class="ck-date" id="ckDataDate">相場データ：2026年12月24日14時時点</span>
+  <span class="ck-date" id="ckDataDate">相場データ：2026年12月25日14時時点</span>
   <button class="ck-reset" id="ckReset" type="button">リセット</button>
 </div>
 <p class="note">手取りは、資産額をまとめて1件で売った場合の目安です（初期条件：メルカリ・手数料10%・送料210円）。販売条件は下の<a href="#netcalc">手取り計算</a>で変更できます。</p>
@@ -182,26 +182,26 @@
 var PRICE_DATA = [
   {code:'E2-40', name:'スノープリンセス', rarity:'ER', ver:'パラレル', price:47239, count:10},
   {code:'E1-30', name:'オデットスワン', rarity:'ER', ver:'パラレル', price:39903, count:10},
-  {code:'E2-18', name:'エンジェルアリス', rarity:'ER', ver:'パラレル', price:31461, count:8},
+  {code:'E2-18', name:'エンジェルアリス', rarity:'ER', ver:'パラレル', price:31276, count:9},
   {code:'E2-65', name:'羽衣プリンセス', rarity:'ER', ver:'パラレル', price:26512, count:10},
-  {code:'E2-64', name:'ローズガラスプリンセス', rarity:'ER', ver:'パラレル', price:17148, count:8},
-  {code:'E2-41', name:'ソウルマリオネット', rarity:'ER', ver:'パラレル', price:16817, count:6},
+  {code:'E2-64', name:'ローズガラスプリンセス', rarity:'ER', ver:'パラレル', price:16521, count:9},
+  {code:'E2-41', name:'ソウルマリオネット', rarity:'ER', ver:'パラレル', price:16057, count:7},
   {code:'E2-85', name:'クララキャロル', rarity:'ER', ver:'パラレル', price:13180, count:5},
-  {code:'E2-45', name:'ローズボンボンヘアコサージュ', rarity:'PR', ver:'パラレル', price:11693, count:8},
-  {code:'E1-04', name:'オーロラキスリボン', rarity:'PR', ver:'パラレル', price:10135, count:10},
+  {code:'E2-45', name:'ローズボンボンヘアコサージュ', rarity:'PR', ver:'パラレル', price:7492, count:10},
+  {code:'E1-04', name:'オーロラキスリボン', rarity:'PR', ver:'パラレル', price:10140, count:10},
   {code:'E1-01', name:'オーロラキスキャミソール', rarity:'PR', ver:'パラレル', price:9680, count:10},
-  {code:'E2-42', name:'ローズボンボントップス', rarity:'PR', ver:'パラレル', price:8840, count:10},
-  {code:'E1-31', name:'リルリボンストーリー', rarity:'ER', ver:'パラレル', price:8606, count:10},
+  {code:'E2-42', name:'ローズボンボントップス', rarity:'PR', ver:'パラレル', price:8540, count:10},
+  {code:'E1-31', name:'リルリボンストーリー', rarity:'ER', ver:'パラレル', price:8468, count:10},
   {code:'E1-02', name:'オーロラキスドレープスカート', rarity:'PR', ver:'パラレル', price:8309, count:10},
   {code:'E2-69', name:'トロピカルバスケットカチューシャ', rarity:'PR', ver:'パラレル', price:5591, count:10},
   {code:'E1-03', name:'オーロラキスバレエシューズ', rarity:'PR', ver:'パラレル', price:8075, count:10},
   {code:'E1-50', name:'ドリームエミネンス', rarity:'ER', ver:'パラレル', price:7836, count:10},
-  {code:'E2-44', name:'ローズボンボンブーツ', rarity:'PR', ver:'パラレル', price:7753, count:10},
+  {code:'E2-44', name:'ローズボンボンブーツ', rarity:'PR', ver:'パラレル', price:7025, count:10},
   {code:'E1-32', name:'オーロラペガサス', rarity:'ER', ver:'パラレル', price:7609, count:10},
   {code:'E2-43', name:'ローズボンボンスカート', rarity:'PR', ver:'パラレル', price:6290, count:10},
   {code:'E2-67', name:'トロピカルバスケットスカート', rarity:'PR', ver:'パラレル', price:4975, count:10},
   {code:'E2-68', name:'トロピカルバスケットシューズ', rarity:'PR', ver:'パラレル', price:4162, count:10},
-  {code:'E2-66', name:'トロピカルバスケットワンショルダー', rarity:'PR', ver:'パラレル', price:4686, count:10},
+  {code:'E2-66', name:'トロピカルバスケットワンショルダー', rarity:'PR', ver:'パラレル', price:4553, count:10},
   {code:'E1-36', name:'天の川コズミックカチューシャ', rarity:'PR', ver:'パラレル', price:4460, count:10},
   {code:'E1-33', name:'天の川コズミックワンショルダー', rarity:'PR', ver:'パラレル', price:4174, count:10},
   {code:'E1-34', name:'天の川コズミックスカート', rarity:'PR', ver:'パラレル', price:4128, count:29},

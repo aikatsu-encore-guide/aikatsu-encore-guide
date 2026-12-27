@@ -92,15 +92,15 @@
 </div>
 <div class="ck-held" id="ckHeld"></div>
 <details class="more"><summary>使い方と注意</summary>
-<p>手持ちのカードを選んで枚数を入れると、現在の相場（売却済み単品の平均）での合計額が分かります。<strong>選んだ内容はこの端末の中だけに保存され、外部に送信されることはありません。</strong></p>
-<p class="note">対象は、相場が確認できたカード（現在73種）のみです。対象カードは相場の集計に合わせて順次追加します。価格は平均値で目安であり、実際の売買価格を保証するものではありません。実績が1〜2件のカードは「参考値」と表示しています。平均の母集団はカードで異なります。総合トップ10で追跡しているカードは直近最大10件の平均、それ以外のカードは記録済み全件の平均です。表の件数は確認できた売却実績の総数です。相場データ：2026年12月26日14時時点（第2弾は売却実績が確認できた17種のみ掲載）。</p>
+<p>手持ちのカードを選んで枚数を入れると、現在の相場（売却済み単品の直近3件の中央値）での合計額が分かります。<strong>選んだ内容はこの端末の中だけに保存され、外部に送信されることはありません。</strong></p>
+<p class="note">対象は、相場が確認できたカード（現在79種）のみです。対象カードは相場の集計に合わせて順次追加します。価格は直近3件の中央値で目安であり、実際の売買価格を保証するものではありません。実績が1〜2件のカードは「参考値」と表示しています。相場価格は直近3件の中央値です。表の件数は確認できた売却実績の総数（累計）です。相場データ：2026年12月27日14時時点（第2弾は売却実績が確認できた23種のみ掲載）。</p>
 </details>
 <div id="ckList"></div>
 <div class="ck-summary">
   <span><span class="amt-label">資産額</span> <span class="total" id="ckTotal">¥0</span></span>
   <span><span class="amt-label">手取り</span> <span class="net-amt" id="ckNet">¥0</span></span>
   <span class="ck-count-label" id="ckCount">0種・0枚</span>
-  <span class="ck-date" id="ckDataDate">相場データ：2026年12月26日14時時点</span>
+  <span class="ck-date" id="ckDataDate">相場データ：2026年12月27日14時時点</span>
   <button class="ck-reset" id="ckReset" type="button">リセット</button>
 </div>
 <p class="note">手取りは、資産額をまとめて1件で売った場合の目安です（初期条件：メルカリ・手数料10%・送料210円）。販売条件は下の<a href="#netcalc">手取り計算</a>で変更できます。</p>
@@ -160,7 +160,7 @@
 <li><strong>販売手数料がいちばん大きい</strong>：メルカリは売却価格の10%で一律です。たとえば3万円で売れたカードなら、手数料だけで3,000円が引かれます。ラクマは前月の売上実績に応じて10%〜4.5%の6段階で、料率が下がっている人ほど手取りが多くなります。</li>
 <li><strong>送料は発送方法で変わる</strong>：カード1枚は薄くて軽いため、ネコポス（210円）やゆうパケットポストmini（160円）など安い方法が使えます。スリーブや梱包材の費用も、枚数が増えると積み重なります。</li>
 <li><strong>振込手数料も忘れずに</strong>：売上金を銀行口座へ移すときにも手数料がかかります（メルカリ200円/回、ラクマ210円/回など）。こまめに振り込むより、まとめて申請する方が回数を減らせます。</li>
-<li><strong>相場と手取りは分けて考える</strong>：<a href="allprices.html">相場</a>は「売れた価格」の平均です。実際にいくら残るかは、売る場所（手数料率）と発送方法で変わります。売る前に、このページの手取り計算で確認するのが確実です。</li>
+<li><strong>相場と手取りは分けて考える</strong>：<a href="allprices.html">相場</a>は「売れた価格」の中央値（直近3件）です。実際にいくら残るかは、売る場所（手数料率）と発送方法で変わります。売る前に、このページの手取り計算で確認するのが確実です。</li>
 </ul>
 <p>カードの発送方法（梱包の三段構えと、ゆうパケットポストminiの使い方）は、<a href="ship.html">発送ガイド</a>にまとめています。</p>
 <h3>入力した内容は<br>保存されますか？</h3>
@@ -168,7 +168,7 @@
 <h3>相場に載っていない<br>カードは？</h3>
 <p>売却実績をまだ確認できていないカードは、資産チェックの対象に入っていません。推測の価格で合計を出すと実態とずれるためです。実績が確認でき次第、定期更新で追加します。</p>
 <h3>まとめて売ると<br>いくらになりますか？</h3>
-<p>資産額は単品で売れた実績の平均の合計です。実際にまとめて売る場合は、単品の合計より下がりやすい傾向があります。手取り計算は、販売価格を変えて試算できるので、想定する売却価格を入れて確認してください。</p>
+<p>資産額は単品の相場価格の合計です。実際にまとめて売る場合は、単品の合計より下がりやすい傾向があります。手取り計算は、販売価格を変えて試算できるので、想定する売却価格を入れて確認してください。</p>
 <h3>通常版とパラレル版を<br>間違えると？</h3>
 <p>同じ番号でも価格が大きく違うことがあります。入力の前に、カードの版を確認してください。詳しくは<a href="guide.html">相場の読み方</a>に実例を載せています。</p>
 </section>
@@ -180,79 +180,85 @@
 </div>
 <script>
 var PRICE_DATA = [
-  {code:'E2-40', name:'スノープリンセス', rarity:'ER', ver:'パラレル', price:47239, count:10},
-  {code:'E1-30', name:'オデットスワン', rarity:'ER', ver:'パラレル', price:39903, count:10},
-  {code:'E2-18', name:'エンジェルアリス', rarity:'ER', ver:'パラレル', price:31276, count:9},
-  {code:'E2-65', name:'羽衣プリンセス', rarity:'ER', ver:'パラレル', price:24213, count:10},
-  {code:'E2-64', name:'ローズガラスプリンセス', rarity:'ER', ver:'パラレル', price:14350, count:10},
-  {code:'E2-41', name:'ソウルマリオネット', rarity:'ER', ver:'パラレル', price:16057, count:7},
-  {code:'E2-85', name:'クララキャロル', rarity:'ER', ver:'パラレル', price:13180, count:5},
-  {code:'E2-45', name:'ローズボンボンヘアコサージュ', rarity:'PR', ver:'パラレル', price:7492, count:10},
-  {code:'E1-04', name:'オーロラキスリボン', rarity:'PR', ver:'パラレル', price:10130, count:10},
-  {code:'E1-01', name:'オーロラキスキャミソール', rarity:'PR', ver:'パラレル', price:9750, count:10},
-  {code:'E2-42', name:'ローズボンボントップス', rarity:'PR', ver:'パラレル', price:8265, count:10},
-  {code:'E1-31', name:'リルリボンストーリー', rarity:'ER', ver:'パラレル', price:8468, count:10},
-  {code:'E1-02', name:'オーロラキスドレープスカート', rarity:'PR', ver:'パラレル', price:8309, count:10},
-  {code:'E2-69', name:'トロピカルバスケットカチューシャ', rarity:'PR', ver:'パラレル', price:5591, count:10},
-  {code:'E1-03', name:'オーロラキスバレエシューズ', rarity:'PR', ver:'パラレル', price:8075, count:10},
-  {code:'E1-50', name:'ドリームエミネンス', rarity:'ER', ver:'パラレル', price:7836, count:10},
-  {code:'E2-44', name:'ローズボンボンブーツ', rarity:'PR', ver:'パラレル', price:6795, count:10},
-  {code:'E1-32', name:'オーロラペガサス', rarity:'ER', ver:'パラレル', price:7609, count:10},
-  {code:'E2-43', name:'ローズボンボンスカート', rarity:'PR', ver:'パラレル', price:6170, count:10},
-  {code:'E2-67', name:'トロピカルバスケットスカート', rarity:'PR', ver:'パラレル', price:4770, count:10},
-  {code:'E2-68', name:'トロピカルバスケットシューズ', rarity:'PR', ver:'パラレル', price:4162, count:10},
-  {code:'E2-66', name:'トロピカルバスケットワンショルダー', rarity:'PR', ver:'パラレル', price:4485, count:10},
-  {code:'E1-36', name:'天の川コズミックカチューシャ', rarity:'PR', ver:'パラレル', price:4465, count:10},
-  {code:'E1-33', name:'天の川コズミックワンショルダー', rarity:'PR', ver:'パラレル', price:4174, count:10},
-  {code:'E1-34', name:'天の川コズミックスカート', rarity:'PR', ver:'パラレル', price:4128, count:29},
-  {code:'E1-35', name:'天の川コズミックブーツ', rarity:'PR', ver:'パラレル', price:4109, count:35},
-  {code:'E1-01', name:'オーロラキスキャミソール', rarity:'PR', ver:'通常', price:1962, count:21},
-  {code:'E1-03', name:'オーロラキスバレエシューズ', rarity:'PR', ver:'通常', price:1675, count:13},
-  {code:'E1-04', name:'オーロラキスリボン', rarity:'PR', ver:'通常', price:1615, count:33},
-  {code:'EP-042', name:'たまごっちパラダイスカチューシャ', rarity:'プロモ', ver:'', price:1565, count:19},
-  {code:'E1-02', name:'オーロラキスドレープスカート', rarity:'PR', ver:'通常', price:1526, count:24},
+  {code:'E2-40', name:'スノープリンセス', rarity:'ER', ver:'パラレル', price:45700, count:29},
+  {code:'E1-30', name:'オデットスワン', rarity:'ER', ver:'パラレル', price:41500, count:62},
+  {code:'E2-18', name:'エンジェルアリス', rarity:'ER', ver:'パラレル', price:27000, count:9},
+  {code:'E2-65', name:'羽衣プリンセス', rarity:'ER', ver:'パラレル', price:17000, count:13},
+  {code:'E2-41', name:'ソウルマリオネット', rarity:'ER', ver:'パラレル', price:11500, count:8},
+  {code:'E2-64', name:'ローズガラスプリンセス', rarity:'ER', ver:'パラレル', price:11000, count:13},
+  {code:'E2-85', name:'クララキャロル', rarity:'ER', ver:'パラレル', price:10898, count:6},
+  {code:'E1-04', name:'オーロラキスリボン', rarity:'PR', ver:'パラレル', price:9700, count:99},
+  {code:'E1-01', name:'オーロラキスキャミソール', rarity:'PR', ver:'パラレル', price:9300, count:87},
+  {code:'E1-50', name:'ドリームエミネンス', rarity:'ER', ver:'パラレル', price:8888, count:51},
+  {code:'E1-31', name:'リルリボンストーリー', rarity:'ER', ver:'パラレル', price:8500, count:43},
+  {code:'E1-32', name:'オーロラペガサス', rarity:'ER', ver:'パラレル', price:8222, count:35},
+  {code:'E1-02', name:'オーロラキスドレープスカート', rarity:'PR', ver:'パラレル', price:7900, count:70},
+  {code:'E1-03', name:'オーロラキスバレエシューズ', rarity:'PR', ver:'パラレル', price:7500, count:83},
+  {code:'E2-42', name:'ローズボンボントップス', rarity:'PR', ver:'パラレル', price:7250, count:16},
+  {code:'E2-45', name:'ローズボンボンヘアコサージュ', rarity:'PR', ver:'パラレル', price:7000, count:14},
+  {code:'E2-44', name:'ローズボンボンブーツ', rarity:'PR', ver:'パラレル', price:5900, count:14},
+  {code:'E2-43', name:'ローズボンボンスカート', rarity:'PR', ver:'パラレル', price:5800, count:30},
+  {code:'E2-69', name:'トロピカルバスケットカチューシャ', rarity:'PR', ver:'パラレル', price:4999, count:14},
+  {code:'E2-66', name:'トロピカルバスケットワンショルダー', rarity:'PR', ver:'パラレル', price:4150, count:24},
+  {code:'E2-67', name:'トロピカルバスケットスカート', rarity:'PR', ver:'パラレル', price:4100, count:16},
+  {code:'E1-36', name:'天の川コズミックカチューシャ', rarity:'PR', ver:'パラレル', price:4050, count:67},
+  {code:'E1-34', name:'天の川コズミックスカート', rarity:'PR', ver:'パラレル', price:3999, count:29},
+  {code:'E2-68', name:'トロピカルバスケットシューズ', rarity:'PR', ver:'パラレル', price:3899, count:16},
+  {code:'E1-35', name:'天の川コズミックブーツ', rarity:'PR', ver:'パラレル', price:3850, count:35},
+  {code:'E1-33', name:'天の川コズミックワンショルダー', rarity:'PR', ver:'パラレル', price:3500, count:57},
+  {code:'EP-002', name:'レジェンダリールージュティアラ', rarity:'プロモ', ver:'', price:1500, count:12},
+  {code:'E1-04', name:'オーロラキスリボン', rarity:'PR', ver:'通常', price:1390, count:33},
+  {code:'E1-01', name:'オーロラキスキャミソール', rarity:'PR', ver:'通常', price:1250, count:21},
+  {code:'E1-02', name:'オーロラキスドレープスカート', rarity:'PR', ver:'通常', price:1250, count:24},
   {code:'E1-72', name:'サンシャインスターウェイスカート', rarity:'PR', ver:'パラレル', price:1250, count:1},
+  {code:'E1-03', name:'オーロラキスバレエシューズ', rarity:'PR', ver:'通常', price:1200, count:13},
   {code:'E2-45', name:'ローズボンボンヘアコサージュ', rarity:'PR', ver:'通常', price:1199, count:1},
-  {code:'EP-002', name:'レジェンダリールージュティアラ', rarity:'プロモ', ver:'', price:1060, count:12},
+  {code:'EP-042', name:'たまごっちパラダイスカチューシャ', rarity:'プロモ', ver:'', price:1111, count:19},
+  {code:'E1-78', name:'サンライズスターウェイカチューシャ', rarity:'PR', ver:'通常', price:999, count:11},
   {code:'E2-64', name:'ローズガラスプリンセス', rarity:'ER', ver:'通常', price:750, count:2},
-  {code:'E2-41', name:'ソウルマリオネット', rarity:'ER', ver:'通常', price:400, count:1},
-  {code:'E1-32', name:'オーロラペガサス', rarity:'ER', ver:'通常', price:909, count:6},
-  {code:'E1-72', name:'サンシャインスターウェイスカート', rarity:'PR', ver:'通常', price:900, count:15},
-  {code:'E1-30', name:'オデットスワン', rarity:'ER', ver:'通常', price:895, count:24},
-  {code:'E1-33', name:'天の川コズミックワンショルダー', rarity:'PR', ver:'通常', price:804, count:17},
-  {code:'E1-51', name:'レジェンダリールージュドレス', rarity:'PR', ver:'通常', price:796, count:13},
-  {code:'E1-81', name:'サンセットスターウェイシューズ', rarity:'PR', ver:'通常', price:784, count:9},
+  {code:'EP-036', name:'モンスターキャットファーブーツ', rarity:'プロモ', ver:'', price:750, count:3},
   {code:'E1-51', name:'レジェンダリールージュドレス', rarity:'PR', ver:'パラレル', price:740, count:1},
-  {code:'EP-036', name:'モンスターキャットファーブーツ', rarity:'プロモ', ver:'', price:740, count:3},
   {code:'EP-034', name:'モンスターキャットトップス', rarity:'プロモ', ver:'', price:722, count:2},
-  {code:'E1-36', name:'天の川コズミックカチューシャ', rarity:'PR', ver:'通常', price:721, count:15},
-  {code:'E1-34', name:'天の川コズミックスカート', rarity:'PR', ver:'通常', price:701, count:14},
   {code:'E1-74', name:'サンシャインスターウェイカチューシャ', rarity:'PR', ver:'パラレル', price:700, count:1},
-  {code:'E1-74', name:'サンシャインスターウェイカチューシャ', rarity:'PR', ver:'通常', price:696, count:10},
-  {code:'E1-71', name:'サンシャインスターウェイトップス', rarity:'PR', ver:'通常', price:672, count:11},
-  {code:'E1-75', name:'サンライズスターウェイトップス', rarity:'PR', ver:'通常', price:664, count:11},
-  {code:'E1-82', name:'サンセットスターウェイカチューシャ', rarity:'PR', ver:'通常', price:662, count:10},
-  {code:'E1-80', name:'サンセットスターウェイスカート', rarity:'PR', ver:'通常', price:661, count:9},
-  {code:'E1-73', name:'サンシャインスターウェイシューズ', rarity:'PR', ver:'通常', price:649, count:10},
-  {code:'E1-76', name:'サンライズスターウェイスカート', rarity:'PR', ver:'通常', price:646, count:12},
-  {code:'E1-77', name:'サンライズスターウェイシューズ', rarity:'PR', ver:'通常', price:644, count:14},
+  {code:'E1-80', name:'サンセットスターウェイスカート', rarity:'PR', ver:'通常', price:700, count:9},
+  {code:'E1-31', name:'リルリボンストーリー', rarity:'ER', ver:'通常', price:699, count:10},
+  {code:'EP-031', name:'ガーリーデビルトップス', rarity:'プロモ', ver:'', price:665, count:4},
+  {code:'E1-33', name:'天の川コズミックワンショルダー', rarity:'PR', ver:'通常', price:650, count:17},
+  {code:'E1-36', name:'天の川コズミックカチューシャ', rarity:'PR', ver:'通常', price:650, count:15},
+  {code:'EP-035', name:'モンスターキャットスカート', rarity:'プロモ', ver:'', price:650, count:3},
   {code:'E1-71', name:'サンシャインスターウェイトップス', rarity:'PR', ver:'パラレル', price:640, count:1},
-  {code:'EP-031', name:'ガーリーデビルトップス', rarity:'プロモ', ver:'', price:640, count:4},
-  {code:'E1-78', name:'サンライズスターウェイカチューシャ', rarity:'PR', ver:'通常', price:635, count:11},
   {code:'E1-73', name:'サンシャインスターウェイシューズ', rarity:'PR', ver:'パラレル', price:620, count:1},
-  {code:'E1-35', name:'天の川コズミックブーツ', rarity:'PR', ver:'通常', price:618, count:10},
-  {code:'E1-52', name:'レジェンダリールージュパンプス', rarity:'PR', ver:'通常', price:610, count:11},
-  {code:'E1-50', name:'ドリームエミネンス', rarity:'ER', ver:'通常', price:606, count:12},
   {code:'E1-82', name:'サンセットスターウェイカチューシャ', rarity:'PR', ver:'パラレル', price:600, count:1},
-  {code:'EP-035', name:'モンスターキャットスカート', rarity:'プロモ', ver:'', price:595, count:3},
-  {code:'EP-001', name:'ピンクステージベスト＆スカート', rarity:'プロモ', ver:'', price:591, count:18},
-  {code:'E1-31', name:'リルリボンストーリー', rarity:'ER', ver:'通常', price:590, count:10},
-  {code:'EP-029', name:'スターライト学園制服', rarity:'プロモ', ver:'', price:589, count:9},
-  {code:'EP-030', name:'スターライト学園ブーツ', rarity:'プロモ', ver:'', price:588, count:14},
-  {code:'EP-033', name:'ガーリーデビルパンプス', rarity:'プロモ', ver:'', price:579, count:4},
+  {code:'EP-029', name:'スターライト学園制服', rarity:'プロモ', ver:'', price:599, count:9},
+  {code:'EP-033', name:'ガーリーデビルパンプス', rarity:'プロモ', ver:'', price:580, count:4},
+  {code:'E1-34', name:'天の川コズミックスカート', rarity:'PR', ver:'通常', price:566, count:14},
   {code:'EP-032', name:'ガーリーデビルスカート', rarity:'プロモ', ver:'', price:557, count:2},
-  {code:'E1-79', name:'サンセットスターウェイトップス', rarity:'PR', ver:'通常', price:516, count:12},
-  {code:'EP-041', name:'レジェンダリーチェックリボン', rarity:'プロモ', ver:'', price:419, count:9}
+  {code:'E1-35', name:'天の川コズミックブーツ', rarity:'PR', ver:'通常', price:555, count:10},
+  {code:'E1-72', name:'サンシャインスターウェイスカート', rarity:'PR', ver:'通常', price:500, count:15},
+  {code:'E1-73', name:'サンシャインスターウェイシューズ', rarity:'PR', ver:'通常', price:500, count:10},
+  {code:'E2-01', name:'たまごっちホワイトトップス', rarity:'PR', ver:'通常', price:500, count:1},
+  {code:'E2-72', name:'たまごっちパラダイスカチューシャ', rarity:'PR', ver:'通常', price:500, count:1},
+  {code:'EP-001', name:'ピンクステージベスト＆スカート', rarity:'プロモ', ver:'', price:500, count:18},
+  {code:'E1-74', name:'サンシャインスターウェイカチューシャ', rarity:'PR', ver:'通常', price:499, count:10},
+  {code:'E1-71', name:'サンシャインスターウェイトップス', rarity:'PR', ver:'通常', price:480, count:11},
+  {code:'E1-75', name:'サンライズスターウェイトップス', rarity:'PR', ver:'通常', price:450, count:11},
+  {code:'E1-79', name:'サンセットスターウェイトップス', rarity:'PR', ver:'通常', price:450, count:12},
+  {code:'E1-81', name:'サンセットスターウェイシューズ', rarity:'PR', ver:'通常', price:450, count:9},
+  {code:'E2-02', name:'たまごっちスカイスカート', rarity:'PR', ver:'通常', price:430, count:1},
+  {code:'E1-82', name:'サンセットスターウェイカチューシャ', rarity:'PR', ver:'通常', price:414, count:10},
+  {code:'E1-51', name:'レジェンダリールージュドレス', rarity:'PR', ver:'通常', price:400, count:13},
+  {code:'E1-52', name:'レジェンダリールージュパンプス', rarity:'PR', ver:'通常', price:400, count:11},
+  {code:'E2-41', name:'ソウルマリオネット', rarity:'ER', ver:'通常', price:400, count:1},
+  {code:'E1-30', name:'オデットスワン', rarity:'ER', ver:'通常', price:399, count:24},
+  {code:'E1-32', name:'オーロラペガサス', rarity:'ER', ver:'通常', price:399, count:6},
+  {code:'EP-041', name:'レジェンダリーチェックリボン', rarity:'プロモ', ver:'', price:395, count:9},
+  {code:'E1-76', name:'サンライズスターウェイスカート', rarity:'PR', ver:'通常', price:390, count:12},
+  {code:'E1-77', name:'サンライズスターウェイシューズ', rarity:'PR', ver:'通常', price:390, count:14},
+  {code:'EP-030', name:'スターライト学園ブーツ', rarity:'プロモ', ver:'', price:350, count:14},
+  {code:'E2-71', name:'たまごっちランドブーツ', rarity:'PR', ver:'通常', price:330, count:1},
+  {code:'E2-03', name:'たまごっちネイビーサンダル', rarity:'PR', ver:'通常', price:310, count:1},
+  {code:'E1-50', name:'ドリームエミネンス', rarity:'ER', ver:'通常', price:300, count:12},
+  {code:'E2-19', name:'たまごっちマリンワンピース', rarity:'PR', ver:'通常', price:300, count:1}
 ]
 function yen(n) { return '¥' + n.toLocaleString('ja-JP'); }
 // 集計日時を資産額バーにも常時表示する（正は使い方注記の「相場データ：」表記）
